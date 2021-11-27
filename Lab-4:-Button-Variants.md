@@ -139,40 +139,43 @@ Try to extract the button types to a separate TypeScript Type, to make it more a
 <details>
 <summary>Button SCSS</summary>
 <div>
-	```scss
-		button {
-		  background: #0085fc;
 
-    	  border: 1px solid #0357a3;
-    	  box-sizing: border-box;
-    	  box-shadow: inset 0px 2px 0px rgba(202, 230, 255, 0.15);
-    	  border-radius: 5px;
+`src/app/button/button.component.scss`
 
-    	  font-family: "SF Pro Display", Helvetica, Arial, sans-serif;
-    	  font-style: normal;
-    	  font-weight: 600;
-    	  font-size: 13px;
-    	  line-height: 16px;
-    	  display: flex;
-    	  align-items: center;
-    	  text-align: center;
+```scss
+button {
+  background: #0085fc;
 
-    	  color: #ffffff;
+  border: 1px solid #0357a3;
+  box-sizing: border-box;
+  box-shadow: inset 0px 2px 0px rgba(202, 230, 255, 0.15);
+  border-radius: 5px;
 
-    	  padding: 11px 16px;
+  font-family: "SF Pro Display", Helvetica, Arial, sans-serif;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 16px;
+  display: flex;
+  align-items: center;
+  text-align: center;
 
-    	  &.primary {
-    		background: #0085fc;
-    		border: 1px solid #0357a3;
-    	  }
+  color: #ffffff;
 
-    	  &.secondary {
-    		background: #e4e8f3;
-    		border: 1px solid #cbd0e1;
-    		color: #041c31;
-    	  }
-    	}
-    	```
+  padding: 11px 16px;
+
+  &.primary {
+    background: #0085fc;
+    border: 1px solid #0357a3;
+  }
+
+  &.secondary {
+    background: #e4e8f3;
+    border: 1px solid #cbd0e1;
+    color: #041c31;
+  }
+}
+```
 
 </div>
 </details>
@@ -209,10 +212,13 @@ export class ButtonComponent implements OnInit {
 <details>
 <summary>Button HTML</summary>
 <div>
+
 `src/app/button/button.component.html`
+
 ```html
-	<button [attr.class]="type">{{ label }}</button>
+<button [attr.class]="type">{{ label }}</button>
 ```
+
 </div>
 </details>
 
