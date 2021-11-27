@@ -164,6 +164,7 @@ If everything went right, your docs story should now look like this:
 <details>
 <summary>MDX file</summary>
 <div>
+
 `docs/MdxFormat.stories.mdx`
 
 ```md
@@ -207,6 +208,7 @@ See the <a href="https://storybook.js.org/docs/react/writing-docs/mdx" target="_
 <details>
 <summary>Component file</summary>
 <div>
+
 `src/app/button/button.component.ts`
 
 ```ts
