@@ -1,4 +1,4 @@
-_Hint: if you got lost, you can always check out the corresponding branch for the lab. If you want to start over, you can reset it by typing executing `git reset --hard origin/lab-5`_
+_Hint: if you got lost, you can always check out the corresponding branch for the lab. If you want to start over, you can reset it by typing executing `git reset --hard origin/lab-4`_
 
 If I've ever learned something about maintaining large SCSS codebases, it's that you don't want to maintain colors and other variables manually! This is why we will now implement a bunch of Design Tokens from our Figma Playground in our global SCSS files.
 
