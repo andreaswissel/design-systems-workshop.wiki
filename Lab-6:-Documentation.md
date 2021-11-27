@@ -100,11 +100,14 @@ Your Storybook should now look like this:
 [[lab-6-doc-blocks.png]]
 
 As you can see, this will bring to live the same setup we've seen before, but right inside our MDX documentation. How cool is that?
+
 But we're still missing an important piece: The ButtonComponent!
+<br>
 
 - [x] Wire up the ButtonComponent
 
 Now we're digging deep. When writing our first story, we saw that Storybook handles quite a few things automatically behind the scenes. While this is possible with Doc Blocks as well (you can specify a component and the `<Story>` block will do the rest), we will stroll down a different path here.
+
 Instead of letting Storybook do all the magic, we will wire the component up on our own. We will learn why this knowledge comes in handy in the content projection lab. For now, let's just change our MDX file to look like this:
 
 ```diff
@@ -157,3 +160,79 @@ If everything went right, your docs story should now look like this:
 - [x] You should see the inline documentation on the ButtonComponent
 - [x] You should see the MDX Format Story
 - [x] The MDX format story should contain a canvas with the ButtonComponent
+
+<details>
+<summary>MDX file</summary>
+<div>
+`docs/MdxFormat.stories.mdx`
+
+```md
+import { Meta, Canvas, Story } from "@storybook/addon-docs/blocks";
+import { moduleMetadata } from "@storybook/angular";
+import { ButtonModule } from "../app/button/button.module.ts";
+
+<Meta
+  title="Docs/MDX Format"
+  decorators={[
+    moduleMetadata({
+      imports: [ButtonModule],
+    }),
+  ]}
+  parameters={{
+    viewMode: "docs",
+    previewTabs: {
+      canvas: { hidden: true },
+    },
+  }}
+/>
+
+# This is the MDX format
+
+We can use it to write documentation in the markdown format, with a few nifty extras!
+See the <a href="https://storybook.js.org/docs/react/writing-docs/mdx" target="_blank">official Storybook documentation</a> for everything that's possible.
+
+<Canvas>
+  <Story name="Showcasing components in MDX" height="80px">
+    {{
+      template: `
+<app-button [label]="'Fully functional button!'"></app-button>`,
+    }}
+  </Story>
+</Canvas>
+```
+
+</div>
+</details>
+
+<details>
+<summary>Component file</summary>
+<div>
+`src/app/button/button.component.ts`
+
+```ts
+import { Component, Input, OnInit } from "@angular/core";
+
+export type ButtonType = "primary" | "secondary";
+
+/**
+ * This is the button component. It can be used to build clicky things!
+ *
+ * See [Figma reference](https://www.figma.com/file/X1JRLUCEp6JnoeKAxRPNeF/Angular-Architects-Design-Systems?node-id=1%3A3) for specifications.
+ */
+@Component({
+  selector: "app-button",
+  templateUrl: "./button.component.html",
+  styleUrls: ["./button.component.scss"],
+})
+export class ButtonComponent implements OnInit {
+  @Input() public label: string = "Button Label";
+  @Input() public type: ButtonType = "primary";
+
+  constructor() {}
+
+  ngOnInit(): void {}
+}
+```
+
+</div>
+</details>
