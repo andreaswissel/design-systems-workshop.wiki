@@ -178,7 +178,11 @@ export const DefaultButton = Template.bind({});
 DefaultButton.args = {};
 ```
 
+[[lab-8-solution.png]]
+
 # Self check
 
 - [x] The IconComponent is displayed correctly in Storybook
 - [x] The ButtonComponent correctly displays an icon conditionally
+
+**_TODO_** Add solutions
