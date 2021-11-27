@@ -180,36 +180,40 @@ Try to extract the button types to a separate TypeScript Type, to make it more a
 <details>
 <summary>Button TS</summary>
 <div>
-	```ts
-	import { Component, Input, OnInit } from '@angular/core';
 
-    export type ButtonType = 'primary' | 'secondary';
+`src/app/button/button.component.ts`
 
-    @Component({
-    	selector: 'app-button',
-    	templateUrl: './button.component.html',
-    	styleUrls: ['./button.component.scss'],
-    })
-    export class ButtonComponent implements OnInit {
-    	@Input() public label: string = 'Button Label';
-    	@Input() public type: ButtonType = 'primary';
+```ts
+import { Component, Input, OnInit } from "@angular/core";
 
-    	constructor() {}
+export type ButtonType = "primary" | "secondary";
 
-    	ngOnInit(): void {}
-    }
-    ```
+@Component({
+  selector: "app-button",
+  templateUrl: "./button.component.html",
+  styleUrls: ["./button.component.scss"],
+})
+export class ButtonComponent implements OnInit {
+  @Input() public label: string = "Button Label";
+  @Input() public type: ButtonType = "primary";
+
+  constructor() {}
+
+  ngOnInit(): void {}
+}
+```
 
 </div>
 </details>
 
 <details>
 <summary>Button HTML</summary>
-	<div>
-		```html
-		<button [attr.class]="type">{{ label }}</button>
-		```
-	</div>
+<div>
+`src/app/button/button.component.html`
+```html
+	<button [attr.class]="type">{{ label }}</button>
+```
+</div>
 </details>
 
 _Hint: if you got lost, you can always check out the corresponding branch for the lab. If you want to start over, you can reset it by typing executing `git reset --hard origin/lab-3`_
