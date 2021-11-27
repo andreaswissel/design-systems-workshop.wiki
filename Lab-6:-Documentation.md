@@ -165,7 +165,7 @@ If everything went right, your docs story should now look like this:
 <summary>MDX file</summary>
 <div>
 
-`docs/MdxFormat.stories.mdx`
+`src/docs/MdxFormat.stories.mdx`
 
 ```md
 import { Meta, Canvas, Story } from "@storybook/addon-docs/blocks";
