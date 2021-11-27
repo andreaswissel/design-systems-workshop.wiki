@@ -164,7 +164,7 @@ $text-hover: $blue-400;
 
 </details>
 <details>
-<summary>Effects SCSS</summary>
+<summary>Typography SCSS</summary>
 <div>
 
 ```scss
