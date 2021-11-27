@@ -99,7 +99,7 @@ _Hint: [Mixins](https://sass-lang.com/documentation/at-rules/mixin) can be used 
 _Hint: We already have a global stylesheet! Use it to import styles that are relevant for the codebase as a whole._
 
 ## Self-check
-<details name="solution">
+<details>
 <summary>Colors SCSS</summary>
 	<div>
 		```scss
@@ -123,7 +123,7 @@ _Hint: We already have a global stylesheet! Use it to import styles that are rel
 		```
 	</div>
 </details>
-<details name="solution">
+<details>
 <summary>Effects SCSS</summary>
 	<div>
 		```scss
@@ -138,7 +138,7 @@ _Hint: We already have a global stylesheet! Use it to import styles that are rel
 		```
 	</div>
 </details>
-<details name="solution">
+<details>
 <summary>Effects SCSS</summary>
 	<div>
 		```scss
@@ -153,7 +153,7 @@ _Hint: We already have a global stylesheet! Use it to import styles that are rel
 		```
 	</div>
 </details>
-<details name="solution">
+<details>
 <summary>Effects SCSS</summary>
 	<div>
 		```scss
@@ -203,7 +203,7 @@ _Hint: We already have a global stylesheet! Use it to import styles that are rel
 		```
 	</div>
 </details>
-<details name="solution">
+<details>
 <summary>Global SCSS</summary>
 	<div>
 		```scss

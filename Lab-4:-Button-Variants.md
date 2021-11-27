@@ -141,7 +141,7 @@ Try to extract the button types to a separate TypeScript Type, to make it more a
 
 ## Self-check
 
-<details name="solution">
+<details>
 <summary>Button SCSS</summary>
 	<div>
 		```scss
@@ -181,7 +181,7 @@ Try to extract the button types to a separate TypeScript Type, to make it more a
 	</div>
 </details>
 
-<details name="solution">
+<details>
 <summary>Button TS</summary>
 	<div>
 		```ts
@@ -206,7 +206,7 @@ Try to extract the button types to a separate TypeScript Type, to make it more a
 	</div>
 </details>
 
-<details name="solution">
+<details>
 <summary>Button HTML</summary>
 	<div>
 		```html
