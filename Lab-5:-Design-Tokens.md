@@ -146,24 +146,6 @@ $text-hover: $blue-400;
 
 </details>
 <details>
-<summary>Effects SCSS</summary>
-	<div>
-
-```scss
-// Shadows
-
-@mixin elevated-shadow() {
-  box-shadow: 0px 10px 20px 0px #0000001a;
-}
-@mixin hover-shadow() {
-  box-shadow: 0px 1px 5px 0px #0000001a;
-}
-```
-
-</div>
-
-</details>
-<details>
 <summary>Typography SCSS</summary>
 <div>
 
