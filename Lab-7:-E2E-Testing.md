@@ -1,8 +1,8 @@
 _Hint: if you got lost, you can always check out the corresponding branch for the lab. If you want to start over, you can reset it by typing executing `git reset --hard origin/lab-6`_
 
-So we have the documentation covered - which is a very good thing! But somehow we need to keep tabs on our components and make sure that they're actually working the way we intend them to. This is where [Cypress](https://cypress.io) comes into play.
-
 ## Lab
+
+So we have the documentation covered - which is a very good thing! But somehow we need to keep tabs on our components and make sure that they're actually working the way we intend them to. This is where [Cypress](https://cypress.io) comes into play.
 
 ### Adding Cypress
 
@@ -107,7 +107,118 @@ In the Cypress control panel, run your new test. Your result should look like th
 
 [[lab-7-new-tests-passed.png]]
 
+- [x] Bonus level: Try to abstract the `visit` to a custom command
+
+[Cypress Custom Commands Documentation](https://docs.cypress.io/api/cypress-api/custom-commands)
+
 ## Self check
 
 - [x] The Cypress app should open up when running `ng e2e`
 - [x] Your integration test for the ButtonComponent should correctly assert that the button is visible
+
+<details>
+<summary>Button spec file</summary>
+<div>
+
+`cypress/integration/button.spec.ts`
+
+```ts
+describe("The ButtonComponent", () => {
+  it("Checks that the button element exists and is visible", () => {
+    cy.visitComponentStory("button", "default-button");
+    cy.get("app-button").should("exist");
+    cy.get("app-button").should("be.visible");
+  });
+});
+```
+
+</div>
+</details>
+
+<details>
+<summary>Support file</summary>
+<div>
+
+`cypress/support/index.ts`
+
+```ts
+// ***********************************************************
+// This example support/index.js is processed and
+// loaded automatically before your test files.
+//
+// This is a great place to put global configuration and
+// behavior that modifies Cypress.
+//
+// You can change the location of this file or turn off
+// automatically serving support files with the
+// 'supportFile' configuration option.
+//
+// You can read more here:
+// https://on.cypress.io/configuration
+// ***********************************************************
+
+// When a command from ./commands is ready to use, import with `import './commands'` syntax
+import "./commands";
+```
+
+</div>
+</details>
+
+<details>
+<summary>Commands file</summary>
+<div>
+
+`cypress/support/commands.ts`
+
+```ts
+import { buildArgsParam } from "@storybook/router";
+
+/// <reference types="cypress" />
+declare global {
+  namespace Cypress {
+    interface Chainable {
+      visitComponentStory(
+        componentName: string,
+        storyName: string
+      ): Chainable<Window>;
+      visitComponentStoryWithArgs(
+        componentName: string,
+        storyName: string,
+        args: { [key: string]: any }
+      ): Chainable<Window>;
+    }
+  }
+}
+
+function visitComponentStory(componentName: string, storyName: string) {
+  const url = `localhost:6006/iframe.html?id=components-${componentName}--${storyName}`;
+
+  return cy.visit(url);
+}
+
+function visitComponentStoryWithArgs(
+  componentName: string,
+  storyName: string,
+  args?: { [key: string]: any }
+) {
+  const url = `localhost:6006/iframe.html?id=components-${componentName}--${storyName}`;
+
+  if (!args) {
+    return cy.visit(url);
+  } else {
+    const urlWithArgs = `${url}&args=${buildArgsParam({}, args)}`;
+    return cy.visit(urlWithArgs);
+  }
+}
+
+Cypress.Commands.add("visitComponentStory", visitComponentStory);
+Cypress.Commands.add(
+  "visitComponentStoryWithArgs",
+  visitComponentStoryWithArgs
+);
+
+export {};
+```
+
+</div>
+</details>

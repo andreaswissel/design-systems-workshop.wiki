@@ -1,6 +1,6 @@
-First of all, we need a new Angular project.
-
 # Lab
+
+First of all, we need a new Angular project.
 
 - [x] On your console, please run:
 
@@ -14,6 +14,7 @@ ng new design-systems --routing=false --style=scss --skip-git
 # Self-Check
 
 You can check if the installation has worked by running:
+
 ```sh
 cd design-systems
 ng serve --open

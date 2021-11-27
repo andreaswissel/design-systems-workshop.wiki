@@ -1,8 +1,8 @@
 _Hint: if you got lost, you can always check out the corresponding branch for the lab. If you want to start over, you can reset it by typing executing `git reset --hard origin/lab-2`_
 
-Now that we have our first component in place and made it function, we will want to apply some styling to it. 
-
 ## Lab
+
+Now that we have our first component in place and made it function, we will want to apply some styling to it.
 
 - [x] Open the your Figma component library
 
@@ -18,7 +18,7 @@ For this example, the positioning (attributes position, left, top, bottom, right
 
 _Hint: If you want to take a shortcut, I've provided a complete solution [at the end of this lab](#solution)_
 
-Once Storybook has updated, your button should now have a styling, just like in the Figma component library. However, we are still missing the styling for the label. 
+Once Storybook has updated, your button should now have a styling, just like in the Figma component library. However, we are still missing the styling for the label.
 
 [[lab-3-background-storybook.png]]
 
@@ -39,7 +39,7 @@ Finally, we need to add a bit of padding to the button, to position the label co
 
 [[lab-3-label-figma.png]]
 
-Hint: If you want to see an element's respective spacing to another element, you can always select it and hover over other elements while pressing <kbd>Alt</kbd>. Figma will show you rulers indicating the amount of pixels to hovered element's border. 
+Hint: If you want to see an element's respective spacing to another element, you can always select it and hover over other elements while pressing <kbd>Alt</kbd>. Figma will show you rulers indicating the amount of pixels to hovered element's border.
 
 [[lab-3-solution.png]]
 
@@ -50,11 +50,17 @@ There we go! That's it already. Styling can be easy!
 Finally, let’s prepare some global styles for the labs that are going to follow. Please add the following styles to the file `src/styles.scss`:
 
 ```scss
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
-app-button, app-input, app-login, app-form-group { display: flex; }
+app-button,
+app-input,
+app-login,
+app-form-group {
+  display: flex;
+}
 ```
-
 
 ## Self-check
 
@@ -63,11 +69,12 @@ app-button, app-input, app-login, app-form-group { display: flex; }
 <div>
 
 `src/app/button/button.component.scss`
+
 ```css
 button {
-  background: #0085FC;
+  background: #0085fc;
 
-  border: 1px solid #0357A3;
+  border: 1px solid #0357a3;
   box-sizing: border-box;
   box-shadow: inset 0px 2px 0px rgba(202, 230, 255, 0.15);
   border-radius: 5px;
@@ -81,7 +88,7 @@ button {
   align-items: center;
   text-align: center;
 
-  color: #FFFFFF;
+  color: #ffffff;
 
   padding: 11px 16px;
 }
@@ -95,12 +102,20 @@ button {
 <div>
 
 `src/styles.scss`
+
 ```css
 /* These are our global styles */
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
-app-button, app-input, app-login, app-form-group { display: block; }
+app-button,
+app-input,
+app-login,
+app-form-group {
+  display: block;
+}
 ```
 
 </div>

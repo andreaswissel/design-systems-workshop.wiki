@@ -1,8 +1,8 @@
 _Hint: if you got lost, you can always check out the corresponding branch for the lab. If you want to start over, you can reset it by typing executing `git reset --hard origin/lab-1`_
 
-We are now ready to create our first component. Let’s start with an easy one, a button component.
-
 # Lab
+
+We are now ready to create our first component. Let’s start with an easy one, a button component.
 
 - [x] First of all, we need to duplicate the Figma workbook. To do this, follow this link and duplicate the project to your drafts, as shown below:
 
@@ -16,7 +16,7 @@ We are now ready to create our first component. Let’s start with an easy one, 
 
 3. Design a button!
 
-Design specifications: 
+Design specifications:
 
 Background Color: Blue 400
 Border Color: Blue 700
@@ -92,6 +92,5 @@ Next, change the template of the component (`src/app/button/button.component.htm
 - [x] In Storybook, you should now see an additional story `Component / ButtonComponent`.
 - [x] In Storybook, the button component should display the label `Button Label`
 - [ ] In Storybook, the label input should be accessible via the controls panel
-
 
 _Hint: if you got lost, you can always check out the corresponding branch for the lab. need the solution, you can reset it by typing executing `git reset --hard origin/lab-2`_
