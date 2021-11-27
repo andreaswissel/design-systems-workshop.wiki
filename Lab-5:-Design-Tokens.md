@@ -6,7 +6,7 @@ If I've ever learned something about maintaining large SCSS codebases, it's that
 
 To start things off, go to your Figma workbook and find the section of the library named "Design Tokens":
 
-[[lab-5-design-tokens.png]]  
+[[lab-5-design-tokens.png]]
 
 The color tokens are organized with a helper component called "Color Swatch". By selecting the background layer of a color swatch, you can inspect all of it's properties:
 
@@ -38,7 +38,7 @@ $blue-400: #0085fc;
 // Color Aliases
 
 $text-hover: $blue-400;
-``` 
+```
 
 By adding code comments, we can split the tokens up into sections. This looks easy enough for now, but things can get very crowded in larger projects.
 
@@ -86,11 +86,11 @@ button {
 
 _Hint: Depending on the SCSS settings in your project it might not be necessary to include the imports for variables explicitly. However, this is a very good practice and makes refactoring easier._
 
-Great! We have now implemented our very first design token in our design system! 
+Great! We have now implemented our very first design token in our design system!
 
 - [x] Now that you've learned the ropes, try to implement the remaining tokens on your own!
 
-- [x] Bonus Level: Try to create some tokens for the shadows as well. 
+- [x] Bonus Level: Try to create some tokens for the shadows as well.
 
 _Hint: [Mixins](https://sass-lang.com/documentation/at-rules/mixin) can be used to define styles that can be reused._
 
@@ -99,128 +99,143 @@ _Hint: [Mixins](https://sass-lang.com/documentation/at-rules/mixin) can be used 
 _Hint: We already have a global stylesheet! Use it to import styles that are relevant for the codebase as a whole._
 
 ## Self-check
+
 <details>
 <summary>Colors SCSS</summary>
-	<div>
-		```scss
-		// Color Tokens
+<div>
 
-		$blue-400: #0085fc;
-		$blue-700: #0357a3;
-		$gray-100: #e4e8f3;
-		$gray-200: #cbd0e1;
-		$gray-600: #7c84a5;
-		$gray-700: #041c31;
-		$white: #ffffff;
-		$red-100: #f9715e;
-		$red-400: #d91e05;
-		$red-700: #8f1302;
+```scss
+// Color Tokens
 
-		// Color Aliases
+$blue-400: #0085fc;
+$blue-700: #0357a3;
+$gray-100: #e4e8f3;
+$gray-200: #cbd0e1;
+$gray-600: #7c84a5;
+$gray-700: #041c31;
+$white: #ffffff;
+$red-100: #f9715e;
+$red-400: #d91e05;
+$red-700: #8f1302;
 
-		$text-color: $gray-700;
-		$text-hover: $blue-400;
-		```
-	</div>
+// Color Aliases
+
+$text-color: $gray-700;
+$text-hover: $blue-400;
+```
+
+</div>
+
+</details>
+<details>
+<summary>Effects SCSS</summary>
+<div>
+
+```scss
+// Shadows
+
+@mixin elevated-shadow() {
+  box-shadow: 0px 10px 20px 0px #0000001a;
+}
+@mixin hover-shadow() {
+  box-shadow: 0px 1px 5px 0px #0000001a;
+}
+```
+
+</div>
+
 </details>
 <details>
 <summary>Effects SCSS</summary>
 	<div>
-		```scss
-		// Shadows
 
-		@mixin elevated-shadow() {
-		  box-shadow: 0px 10px 20px 0px #0000001a;
-		}
-		@mixin hover-shadow() {
-		  box-shadow: 0px 1px 5px 0px #0000001a;
-		}
-		```
-	</div>
+```scss
+// Shadows
+
+@mixin elevated-shadow() {
+  box-shadow: 0px 10px 20px 0px #0000001a;
+}
+@mixin hover-shadow() {
+  box-shadow: 0px 1px 5px 0px #0000001a;
+}
+```
+
+</div>
+
 </details>
 <details>
 <summary>Effects SCSS</summary>
-	<div>
-		```scss
-		// Shadows
+<div>
 
-		@mixin elevated-shadow() {
-		  box-shadow: 0px 10px 20px 0px #0000001a;
-		}
-		@mixin hover-shadow() {
-		  box-shadow: 0px 1px 5px 0px #0000001a;
-		}
-		```
-	</div>
-</details>
-<details>
-<summary>Effects SCSS</summary>
-	<div>
-		```scss
-		@import 'colors';
-		
-		// Global typography
+```scss
+@import "colors";
 
-		@mixin body-typo() {
-		  font-size: 14px;
-		  font-style: normal;
-		  font-weight: 400;
-		  line-height: 22px;
-		  letter-spacing: 0em;
-		  text-align: left;
-		}
+// Global typography
 
-		@mixin heading-typo() {
-		  font-size: 18px;
-		  font-style: normal;
-		  font-weight: 400;
-		  line-height: 21px;
-		  letter-spacing: 0em;
-		  text-align: left;
-		}
+@mixin body-typo() {
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 22px;
+  letter-spacing: 0em;
+  text-align: left;
+}
 
-		@mixin link-typo() {
-		  font-size: 14px;
-		  font-style: normal;
-		  font-weight: 400;
-		  line-height: 22px;
-		  text-align: left;
-		  color: $blue-400;
-		}
+@mixin heading-typo() {
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 21px;
+  letter-spacing: 0em;
+  text-align: left;
+}
 
-		body {
-		  @include body-typo();
-		}
+@mixin link-typo() {
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 22px;
+  text-align: left;
+  color: $blue-400;
+}
 
-		h1 {
-		  @include heading-typo();
-		}
+body {
+  @include body-typo();
+}
 
-		a {
-		  @include link-typo();
-		}
+h1 {
+  @include heading-typo();
+}
 
-		```
-	</div>
+a {
+  @include link-typo();
+}
+```
+
+</div>
+
 </details>
 <details>
 <summary>Global SCSS</summary>
-	<div>
-		```scss
-		/* These are our global styles */
+<div>
 
-		* {
-		  box-sizing: border-box;
-		}
+```scss
+/* These are our global styles */
 
-		app-button,
-		app-input,
-		app-login,
-		app-form-group {
-		  display: block;
-		}
+* {
+  box-sizing: border-box;
+}
 
-		@import "styles/typo";
-		```
-	</div>
+app-button,
+app-input,
+app-login,
+app-form-group {
+  display: block;
+}
+
+@import "styles/typo";
+```
+
+</div>
+
 </details>
