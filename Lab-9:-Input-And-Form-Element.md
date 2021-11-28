@@ -128,8 +128,6 @@ This is helpful, when input values are optional and therefore could be undefined
 - [x] The FormElementComponent with it's `hover` and `focus` states is implemented in Storybook
 - [x] The FormElementComponent's `@Input`'s can be controlled via Storybook
 
-## Solution
-
 ## Solutions
 
 ### InputComponent
