@@ -1,0 +1,197 @@
+_Hint: if you got lost, you can always check out the corresponding branch for the lab. If you want to start over, you can reset it by typing executing `git reset --hard origin/lab-10`_
+
+## Lab
+
+This is it! The final strech, the last mile, the finishing line! We will now implement the `LoginComponent` where all the hard work you've done in the last two days comes together!
+
+- [x] Generate and implement a `CardComponent`
+
+This is the background layer of our `LoginComponent`. It should contain a heading element and a slot for content projection.
+
+- [x] Use the `FormLayoutComponent` to display and layout the inputs
+
+We've done this once before - see the `FormLayoutComponent` stories for reference!
+
+- [x] Access the `InputComponent`s value
+
+This would be done through `ControlValueAccessor` in a real project. For simplicity's sake, we're just passing around the native `input`'s value.
+
+For that, we need to make a few adjustments to our `InputComponent` and `FormElementComponent`:
+
+1. Read the value from the native input
+
+`src/app/input/input.component.html`
+
+```diff
+<input
+  [type]="type"
+  [placeholder]="placeholder"
+  [value]="value"
+  [attr.id]="id"
++  #input
+/>
+```
+
+`src/app/input/input.component.ts`
+
+```diff
+export class InputComponent implements OnInit {
+  @Input() type: InputType = InputType.text;
+  @Input() placeholder = 'Input Placeholder';
+  @Input() value = '';
+  @Input() id?: string;
++  @ViewChild('input', { static: false }) input!: ElementRef<HTMLInputElement>;
+
+  constructor() {}
+
+  ngOnInit(): void {}
+
++  get text(): string {
++    return this.input.nativeElement.value;
++  }
+}
+```
+
+2. Access the InputComponent value in the FormElementComponent
+
+`src/app/form-element/form-element.component.ts`
+
+```diff
+export class FormElementComponent implements OnInit, InputApi {
+  uuid: string;
+  inputValue = '';
+
++  @ViewChild(InputComponent, { static: false }) input!: InputComponent;
+
+  @Input() type: InputType = InputType.text;
+  @Input() placeholder?: string;
+  @Input()
+  set value(val: string) {
+    this.inputValue = val.length > 0 ? val : '';
+  }
+  @Input() label = 'Input Label';
+
+  constructor() {
+    // @ts-ignore
+    this.uuid = crypto.randomUUID();
+  }
+
+  ngOnInit(): void {}
+
++  get text(): string {
++    return this.input.text;
++  }
+}
+```
+
+- [x] Implement a `LoginService` which will be called by a submit button
+
+To get started, we want to generate a service located in our `LoginModule` directory.
+
+```sh
+ng g s login/mock-login
+```
+
+Then, we implement a `login` method, which throws an error. In a real world scenario, this would usually
+
+```diff
+export class LoginService {
++  login(username: string, password: string): Observable<boolean> {
++    return throwError(() => new Error('Not implemented.'));
++  }
+}
+```
+
+- [x] Call the `LoginService` on button click
+
+`src/app/login/login.component.html`
+
+```diff
+<app-card [title]="'Login'">
+  <app-form-layout [columns]="1">
+    <app-form-element
+      [type]="'text'"
+      [label]="'Username'"
+      [placeholder]="'jane.doe@gmail.com'"
++      #user
+    ></app-form-element>
+    <app-form-element
+      [type]="'password'"
+      [label]="'Password'"
+      [placeholder]="'secure123'"
++      #pw
+    ></app-form-element>
+  </app-form-layout>
+  <app-button
+    [label]="'Submit'"
++    (click)="login(user.text, pw.text)"
+  ></app-button>
+</app-card>
+
+```
+
+- [x] Implement a `MockLoginService` which responds true when user matches password
+
+Currently, we're responding with an error whenever someone tries click the button on our `LoginComponent`. In a real world scenario, this would lead to a lot of failed HTTP requests from Storybook users. So let's go ahead and fix that by providing a `MockLoginService` which always responds with a sensible value.
+
+First, we want to generate a mock service. We can generate it just like any other service:
+
+```sh
+ng g s login/mocks/mock-login
+```
+
+Then, we want to add a method to the service that always responds with some value. I chose to respond with true, whenever the username matches password and false when it doesn't. You can come up with your own solution, though! Here's mine:
+
+```diff
+export class MockLoginService {
++  login(username: string, password: string): Observable<boolean> {
++    return of(!!username && username === password);
++  }
+}
+```
+
+Then, we want to make sure that this service is being used in the stories.
+
+`src/app/login/login.stories.ts`
+
+```diff
+import { LoginComponent } from './login.component';
+import { moduleMetadata, Story } from '@storybook/angular';
+import { LoginModule } from './login.module';
++import { LoginService } from './login.service';
++import { MockLoginService } from './mocks/mock-login.service';
+
+const Template: Story<LoginComponent> = (args) => ({
+  props: args,
+});
+
+export default {
+  title: 'Components/Login',
+  component: LoginComponent,
+  decorators: [
+    moduleMetadata({
+      imports: [LoginModule],
++      providers: [
++        {
++          provide: LoginService,
++          useClass: MockLoginService,
++        },
+      ],
+    }),
+  ],
+};
+
+export const DefaultLogin = Template.bind({});
+
+DefaultLogin.args = {};
+```
+
+- [x] Bonus level: Polishing
+
+There's a few not-so-pretty spots left in the `LoginComponent`. For example, the input currently shows up with the value `undefined` because we're never checking for this case. Also, the layouting on the `InputComponent` isn't perfect yet.
+Can you spot and fix the issues? Try it yourself!
+
+- [x] Bonus level: Implement `ControlValueAccessor`
+
+Just passing the input's value around is fine for testing purposes, but it won't stand the test of time in a real world application. What we really want here is Angular's `ControlValueAccessor`. Try and implement it on your own!
+See [the ControlValueAccessor docs](https://angular.io/api/forms/ControlValueAccessor) for reference.
