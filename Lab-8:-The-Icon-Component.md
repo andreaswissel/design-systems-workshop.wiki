@@ -150,6 +150,8 @@ import { ButtonComponent } from './button.component';
 export class ButtonModule {}
 ```
 
+- [x] Add a new story for the icon button
+
 `src/app/button/button.stories.ts`
 
 ```diff
@@ -175,7 +177,20 @@ export default {
 
 export const DefaultButton = Template.bind({});
 
-DefaultButton.args = {};
+-DefaultButton.args = {};
++DefaultButton.args = {
++  label: 'Button Label',
++  type: 'primary',
++  icon: undefined,
++};
+
++export const IconButton = Template.bind({});
+
++IconButton.args = {
++  label: 'Icon Button',
++  type: 'primary',
++  icon: 'star',
++};
 ```
 
 [[lab-8-solution.png]]
@@ -185,4 +200,301 @@ DefaultButton.args = {};
 - [x] The IconComponent is displayed correctly in Storybook
 - [x] The ButtonComponent correctly displays an icon conditionally
 
-**_TODO_** Add solutions
+## Solutions
+
+<details>
+<summary>Icon HTML file</summary>
+<div>
+
+`src/app/icon/icon.component.html`
+
+```html
+<fa-icon [icon]="iconName" [ngStyle]="{ color: iconColor }"></fa-icon>
+```
+
+</div>
+</details>
+
+<details>
+<summary>Icon component file</summary>
+<div>
+
+`src/app/icon/icon.component.ts`
+
+```ts
+import { Component, Input, OnInit } from "@angular/core";
+import { IconName } from "@fortawesome/fontawesome-svg-core";
+
+@Component({
+  selector: "app-icon",
+  templateUrl: "./icon.component.html",
+  styleUrls: ["./icon.component.scss"],
+})
+export class IconComponent implements OnInit {
+  @Input() iconName: IconName = "fingerprint";
+  @Input() iconColor: "string" | undefined;
+
+  constructor() {}
+
+  ngOnInit(): void {}
+}
+```
+
+</div>
+</details>
+
+<details>
+<summary>Icon module file</summary>
+<div>
+
+`src/app/icon/icon.module.ts`
+
+```ts
+import { NgModule } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { IconComponent } from "./icon.component";
+import {
+  FontAwesomeModule,
+  FaIconLibrary,
+} from "@fortawesome/angular-fontawesome";
+import { fas } from "@fortawesome/free-solid-svg-icons";
+import { far } from "@fortawesome/free-regular-svg-icons";
+
+@NgModule({
+  declarations: [IconComponent],
+  imports: [CommonModule, FontAwesomeModule],
+  exports: [IconComponent],
+})
+export class IconModule {
+  constructor(library: FaIconLibrary) {
+    library.addIconPacks(fas, far);
+  }
+}
+```
+
+</div>
+</details>
+
+<details>
+<summary>Icon stories file</summary>
+<div>
+
+`src/app/icon/icon.stories.ts`
+
+```ts
+import { IconComponent } from "./icon.component";
+import { moduleMetadata, Story } from "@storybook/angular";
+import { IconModule } from "./icon.module";
+
+const Template: Story<IconComponent> = (args) => ({
+  props: args,
+});
+
+export default {
+  title: "Components/Icon",
+  component: IconComponent,
+  decorators: [
+    moduleMetadata({
+      imports: [IconModule],
+    }),
+  ],
+};
+
+export const DefaultIcon = Template.bind({});
+
+DefaultIcon.args = {};
+```
+
+</div>
+</details>
+
+<details>
+<summary>Icon module file</summary>
+<div>
+
+`src/app/icon/icon.module.ts`
+
+```html
+<button [attr.class]="type">
+  <app-icon [iconName]="icon" *ngIf="icon"></app-icon>
+  {{ label }}
+</button>
+```
+
+</div>
+</details>
+
+<details>
+<summary>Button SCSS file</summary>
+<div>
+
+<details>
+<summary>Button HTML file</summary>
+<div>
+
+`src/app/button/button.component.html`
+
+```html
+<button [attr.class]="type">
+  <app-icon [iconName]="icon" *ngIf="icon"></app-icon>
+  {{ label }}
+</button>
+```
+
+</div>
+</details>
+
+<details>
+<summary>Button SCSS file</summary>
+<div>
+
+`src/app/button/button.component.html`
+
+```scss
+@import "../../styles/colors";
+
+button {
+  background: #0085fc;
+
+  border: 1px solid #0357a3;
+  box-sizing: border-box;
+  box-shadow: inset 0px 2px 0px rgba(202, 230, 255, 0.15);
+  border-radius: 5px;
+
+  font-family: "SF Pro Display", Helvetica, Arial, sans-serif;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 16px;
+  display: flex;
+  align-items: center;
+  text-align: center;
+
+  color: #ffffff;
+
+  padding: 11px 16px;
+
+  &.primary {
+    background: $blue-400;
+    border: 1px solid $blue-700;
+  }
+
+  &.secondary {
+    background: $gray-100;
+    border: 1px solid $gray-200;
+    color: $text-color;
+  }
+
+  app-icon {
+    margin-right: 12px;
+  }
+}
+```
+
+</div>
+</details>
+
+<details>
+<summary>Button Component file</summary>
+<div>
+
+`src/app/button/button.component.ts`
+
+```ts
+import { Component, Input, OnInit } from "@angular/core";
+import { IconName } from "@fortawesome/fontawesome-common-types";
+
+export type ButtonType = "primary" | "secondary";
+
+/**
+ * This is the button component. It can be used to build clicky things!
+ *
+ * See [Figma reference](https://www.figma.com/file/X1JRLUCEp6JnoeKAxRPNeF/Angular-Architects-Design-Systems?node-id=1%3A3) for specifications.
+ */
+@Component({
+  selector: "app-button",
+  templateUrl: "./button.component.html",
+  styleUrls: ["./button.component.scss"],
+})
+export class ButtonComponent implements OnInit {
+  @Input() public label: string = "Button Label";
+  @Input() public type: ButtonType = "primary";
+  @Input() public icon: IconName | undefined = "fingerprint";
+
+  constructor() {}
+
+  ngOnInit(): void {}
+}
+```
+
+</div>
+</details>
+
+<details>
+<summary>Button module file</summary>
+<div>
+
+`src/app/button/button.module.ts`
+
+```ts
+import { NgModule } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { ButtonComponent } from "./button.component";
+import { IconModule } from "../icon/icon.module";
+
+@NgModule({
+  declarations: [ButtonComponent],
+  imports: [CommonModule, IconModule],
+  exports: [ButtonComponent],
+})
+export class ButtonModule {}
+```
+
+</div>
+</details>
+
+<details>
+<summary>Button stories file</summary>
+<div>
+
+`src/app/button/button.stories.ts`
+
+```ts
+import { ButtonComponent } from "./button.component";
+import { moduleMetadata, Story } from "@storybook/angular";
+import { IconModule } from "../icon/icon.module";
+import { ButtonModule } from "./button.module";
+
+const Template: Story<ButtonComponent> = (args) => ({
+  props: args,
+});
+
+export default {
+  title: "Components/Button",
+  component: ButtonComponent,
+  decorators: [
+    moduleMetadata({
+      imports: [IconModule, ButtonModule],
+    }),
+  ],
+};
+
+export const DefaultButton = Template.bind({});
+
+DefaultButton.args = {
+  label: "Button Label",
+  type: "primary",
+  icon: undefined,
+};
+
+export const IconButton = Template.bind({});
+
+IconButton.args = {
+  label: "Icon Button",
+  type: "primary",
+  icon: "star",
+};
+```
+
+</div>
+</details>
