@@ -12,6 +12,8 @@ This is the background layer of our `LoginComponent`. It should contain a headin
 
 We've done this once before - see the `FormLayoutComponent` stories for reference!
 
+[[lab-11-login.png]]
+
 - [x] Access the `InputComponent`s value
 
 This would be done through `ControlValueAccessor` in a real project. For simplicity's sake, we're just passing around the native `input`'s value.
@@ -130,6 +132,8 @@ export class LoginService {
 
 ```
 
+[[lab-11-login-service.png]]
+
 - [x] Implement a `MockLoginService` which responds true when user matches password
 
 Currently, we're responding with an error whenever someone tries click the button on our `LoginComponent`. In a real world scenario, this would lead to a lot of failed HTTP requests from Storybook users. So let's go ahead and fix that by providing a `MockLoginService` which always responds with a sensible value.
@@ -185,6 +189,8 @@ export const DefaultLogin = Template.bind({});
 
 DefaultLogin.args = {};
 ```
+
+[[lab-11-mock-service.png]]
 
 - [x] Bonus level: Polishing
 
