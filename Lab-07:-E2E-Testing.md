@@ -107,6 +107,8 @@ In the Cypress control panel, run your new test. Your result should look like th
 
 [[lab-7-new-tests-passed.png]]
 
+- [x] Bonus level: Try to remove the magic strings from the spec file
+
 - [x] Bonus level: Try to abstract the `visit` to a custom command
 
 [Cypress Custom Commands Documentation](https://docs.cypress.io/api/cypress-api/custom-commands)
@@ -125,9 +127,10 @@ In the Cypress control panel, run your new test. Your result should look like th
 ```ts
 describe("The ButtonComponent", () => {
   it("Checks that the button element exists and is visible", () => {
+    const selector = "app-button";
     cy.visitComponentStory("button", "default-button");
-    cy.get("app-button").should("exist");
-    cy.get("app-button").should("be.visible");
+    cy.get(selector).should("exist");
+    cy.get(selector).should("be.visible");
   });
 });
 ```
