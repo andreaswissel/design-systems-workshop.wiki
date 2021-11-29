@@ -6,8 +6,6 @@ Now that we have our first component in place and made it function, we will want
 
 - [x] Open the your Figma component library
 
-[[lab-3-figma-overview.png]]
-
 In the component library, you will find an overview of all the Pages and Frames in the left panel. By <kbd>⌘</kbd>/<kbd>Ctrl</kbd>-clicking the button component in the current Artboard, the component will be selected and highlighted in the Frames section. In the right pane, you will now be able to see the CSS for this component, as well.
 
 - [x] Select the rectangle of the button component and copy the CSS to `src/app/button/button.component.scss`
