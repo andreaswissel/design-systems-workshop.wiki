@@ -305,10 +305,6 @@ DefaultIcon.args = {};
 </details>
 
 <details>
-<summary>Button SCSS file</summary>
-<div>
-
-<details>
 <summary>Button HTML file</summary>
 <div>
 
