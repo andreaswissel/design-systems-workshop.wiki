@@ -22,10 +22,6 @@ Execute the following commands:
 ng g @ngx-storybook/schematics:c icon
 ```
 
-```sh
-npm i --save @fortawesome/fontawesome-common-types
-```
-
 - [x] Include the FontAwesome icon packs in the IconModule
 
 In order to make the FontAwesome icon packs available in the module scope, add the following code. This enables the IconComponent to consume the SVG icons located inside of the FontAwesome package.
@@ -64,7 +60,7 @@ Next, we want to update the icon component with some inputs to set the icon and 
 
 ```diff
 import { Component, Input, OnInit } from '@angular/core';
-+import { IconName } from '@fortawesome/fontawesome-common-types';
++import { IconName } from '@fortawesome/fontawesome-svg-core';
 
 @Component({
   selector: 'app-icon',
