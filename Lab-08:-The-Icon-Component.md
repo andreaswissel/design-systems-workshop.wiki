@@ -95,7 +95,7 @@ Next, we want to create a new variant of the button. Navigate to the Figma workb
 
 ```diff
 import { Component, Input, OnInit } from '@angular/core';
-+import { IconName } from '@fortawesome/fontawesome-common-types';
++import { IconName } from '@fortawesome/fontawesome-svg-core';
 
 export type ButtonType = 'primary' | 'secondary';
 
