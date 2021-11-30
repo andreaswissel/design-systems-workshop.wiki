@@ -305,22 +305,6 @@ DefaultIcon.args = {};
 </details>
 
 <details>
-<summary>Icon module file</summary>
-<div>
-
-`src/app/icon/icon.module.ts`
-
-```html
-<button [attr.class]="type">
-  <app-icon [iconName]="icon" *ngIf="icon"></app-icon>
-  {{ label }}
-</button>
-```
-
-</div>
-</details>
-
-<details>
 <summary>Button SCSS file</summary>
 <div>
 
