@@ -80,9 +80,9 @@ Much like the InputComponent, the FormElementComponent has various states. Using
 Taking a first step towards accessible components is easy with the FormElementComponent. All we have to do is configure a unique ID that is then used for the `id` attribute of the InputComponent, as well as the `for` attribute of the label. The browser will then do the rest of the work for us and link these elements up, so that screenreaders and keyboard users can access this component and it's respective information more easily.
 In modern browsers, we can use `crypto.randomUUID()` to generate a UUID:
 
-```ts
+```diff
 export class FormElementComponent implements OnInit, InputApi {
-  uuid: string;
++  uuid: string;
 
   @Input() type: InputType = InputType.text;
   @Input() placeholder?: string;
