@@ -72,8 +72,8 @@ import { Component, Input, OnInit } from '@angular/core';
   styleUrls: ['./icon.component.scss'],
 })
 export class IconComponent implements OnInit {
-+  @Input() iconName: IconName = 'fingerprint';
-+  @Input() iconColor: string | undefined;
++  @Input() public iconName: IconName = 'fingerprint';
++  @Input() public iconColor: string | undefined;
 
   constructor() {}
 
