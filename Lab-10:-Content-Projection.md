@@ -188,13 +188,13 @@ Remember: you can implement additional controls that don't belong directly to th
 `src/app/form-layout/form-layout.stories.ts`
 
 ```ts
-import { moduleMetadata, Story } from '@storybook/angular';
-import { FormElementComponent } from '../form-element/form-element.component';
-import { FormElementModule } from '../form-element/form-element.module';
-import { InputType } from '../input/input.component';
-import { DefaultInput } from '../input/input.stories';
-import { FormLayoutComponent } from './form-layout.component';
-import { FormLayoutModule } from './form-layout.module';
+import { moduleMetadata, Story } from "@storybook/angular";
+import { FormElementComponent } from "../form-element/form-element.component";
+import { FormElementModule } from "../form-element/form-element.module";
+import { InputType } from "../input/input.component";
+import { DefaultInput } from "../input/input.stories";
+import { FormLayoutComponent } from "./form-layout.component";
+import { FormLayoutModule } from "./form-layout.module";
 
 type FormLayoutProps = {
   myControl: string;
@@ -218,7 +218,7 @@ const Template: Story<FormLayoutComponent & FormLayoutProps> = (args) => ({
 });
 
 export default {
-  title: 'Components/FormLayout',
+  title: "Components/FormLayout",
   component: FormLayoutComponent,
   decorators: [
     moduleMetadata({
@@ -230,9 +230,21 @@ export default {
 export const DefaultFormLayout = Template.bind({});
 
 DefaultFormLayout.args = {
-  myControl: 'Hello World',
-  userInput: { ...DefaultInput.args, label: 'User', placeholder: 'Username', type: InputType.text, value: '' },
-  passwordInput: { ...DefaultInput.args, label: 'Password', placeholder: 'Password' type: InputType.password, value: '' },
+  myControl: "Hello World",
+  userInput: {
+    ...DefaultInput.args,
+    label: "User",
+    placeholder: "Username",
+    type: InputType.text,
+    value: "",
+  },
+  passwordInput: {
+    ...DefaultInput.args,
+    label: "Password",
+    placeholder: "Password",
+    type: InputType.password,
+    value: "",
+  },
   columns: 2,
 };
 ```
