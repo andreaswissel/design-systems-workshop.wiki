@@ -128,7 +128,7 @@ export class ButtonComponent implements OnInit {
 
 ```diff
 <button [attr.class]="type">
-+  <fa-icon [icon]="icon" *ngIf="icon"></fa-icon>
++  <app-icon [iconName]="icon" [iconColor]="getIconColor()" *ngIf="icon"></app-icon>
   {{ label }}
 </button>
 ```
