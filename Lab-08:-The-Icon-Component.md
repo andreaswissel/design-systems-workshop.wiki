@@ -117,6 +117,14 @@ export class ButtonComponent implements OnInit {
   constructor() {}
 
   ngOnInit(): void {}
+
++  getIconColor() {
++    if (this.type == "primary") {
++      return "white";
++    } else {
++      return "black";
++    }
++  }
 }
 ```
 
