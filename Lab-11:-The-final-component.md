@@ -91,7 +91,7 @@ export class FormElementComponent implements OnInit, InputApi {
 To get started, we want to generate a service located in our `LoginModule` directory.
 
 ```sh
-ng g s login/mock-login
+ng g s login/login
 ```
 
 Then, we implement a `login` method, which throws an error. In a real world scenario, this would usually
