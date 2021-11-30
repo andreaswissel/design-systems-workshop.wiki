@@ -23,7 +23,7 @@ ng g @ngx-storybook/schematics:c icon
 ```
 
 ```sh
-npm i --save @fortawesome/fontawesome-svg-core
+npm i --save @fortawesome/fontawesome-common-types
 ```
 
 - [x] Include the FontAwesome icon packs in the IconModule
