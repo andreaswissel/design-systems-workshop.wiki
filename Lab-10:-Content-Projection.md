@@ -52,7 +52,7 @@ const Template: Story<FormLayoutComponent> = (args) => ({
 });
 ```
 
-Notice that we've implemented the template in the story function itself. Henceforth, we're able to use all the arguments passed to it. For example, we could specify a control, whose value can the be displayed in the template:
+Notice that we've implemented the template in the story function itself. Hencefor, we're able to use all the arguments passed to it. For example, we could specify a control, whose value can the be displayed in the template:
 
 ```diff
 DefaultFormLayout.args = {
@@ -140,8 +140,8 @@ const Template: Story<FormLayoutComponent & FormLayoutProps> = (args) => ({
   props: { args },
   template: `
   {{ args.myControl }}
--  <app-form-layout>
-+  <app-form-layout [columns]="args.columns">
++  <app-form-layout>
+-  <app-form-layout [columns]="args.columns">
     <app-form-element label="Username"></app-form-element>
     <app-form-element label="Password" type="password"></app-form-element>
   </app-form-layout>
@@ -170,7 +170,159 @@ If everything went right, your story should now look like this:
 
 [[lab-10-grid-columns.png]]
 
+- [x] Bonus level: Try to implement controls for the FormElementComponent properties
+
+Remember: you can implement additional controls that don't belong directly to the story's component!
+
 # Self check
 
 - [x] The FormLayoutComponent should show up with two projected inputs: Username, Password
 - [x] The columns property should be accessible as a control in Storybook
+
+## Solution
+
+<details>
+<summary>FormLayout Story</summary>
+<div>
+
+`src/app/form-layout/form-layout.stories.ts`
+
+```ts
+import { moduleMetadata, Story } from '@storybook/angular';
+import { FormElementComponent } from '../form-element/form-element.component';
+import { FormElementModule } from '../form-element/form-element.module';
+import { InputType } from '../input/input.component';
+import { DefaultInput } from '../input/input.stories';
+import { FormLayoutComponent } from './form-layout.component';
+import { FormLayoutModule } from './form-layout.module';
+
+type FormLayoutProps = {
+  myControl: string;
+  userInput: Partial<FormElementComponent>;
+  passwordInput: Partial<FormElementComponent>;
+};
+
+const Template: Story<FormLayoutComponent & FormLayoutProps> = (args) => ({
+  props: { args },
+  template: `
+  <h1>{{ args.myControl }}</h1>
+  <app-form-layout [columns]="args.columns">
+    <app-form-element [label]="args.userInput.label"
+                      [placeholder]="args.userInput.placeholder"
+                      [value]="args.userInput.value"></app-form-element>
+    <app-form-element [label]="args.passwordInput.label"
+                      [placeholder]="args.passwordInput.placeholder"
+                      [value]="args.passwordInput.value"></app-form-element>
+  </app-form-layout>
+  `,
+});
+
+export default {
+  title: 'Components/FormLayout',
+  component: FormLayoutComponent,
+  decorators: [
+    moduleMetadata({
+      imports: [FormLayoutModule, FormElementModule],
+    }),
+  ],
+};
+
+export const DefaultFormLayout = Template.bind({});
+
+DefaultFormLayout.args = {
+  myControl: 'Hello World',
+  userInput: { ...DefaultInput.args, label: 'User', placeholder: 'Username', type: InputType.text, value: '' },
+  passwordInput: { ...DefaultInput.args, label: 'Password', placeholder: 'Password' type: InputType.password, value: '' },
+  columns: 2,
+};
+```
+
+</div>
+</details>
+
+<details>
+<summary>FormLayout Module</summary>
+<div>
+
+`src/app/form-layout/form-layout.module.ts`
+
+```ts
+import { NgModule } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { FormLayoutComponent } from "./form-layout.component";
+
+@NgModule({
+  declarations: [FormLayoutComponent],
+  imports: [CommonModule],
+  exports: [FormLayoutComponent],
+})
+export class FormLayoutModule {}
+```
+
+</div>
+</details>
+
+</details>
+
+<details>
+<summary>FormLayout Component</summary>
+<div>
+
+`src/app/form-layout/form-layout.component.ts`
+
+```ts
+import { Component, Input, OnInit } from "@angular/core";
+
+@Component({
+  selector: "app-form-layout",
+  templateUrl: "./form-layout.component.html",
+  styleUrls: ["./form-layout.component.scss"],
+})
+export class FormLayoutComponent implements OnInit {
+  @Input() columns = 1;
+
+  constructor() {}
+
+  ngOnInit(): void {}
+
+  get templateColumnsString() {
+    return `repeat(${this.columns}, 1fr)`;
+  }
+}
+```
+
+</div>
+</details>
+
+<details>
+<summary>FormLayout HTML</summary>
+<div>
+
+`src/app/form-layout/form-layout.component.html`
+
+```html
+<div
+  class="grid-layout"
+  [ngStyle]="{ 'grid-template-columns': templateColumnsString }"
+>
+  <ng-content></ng-content>
+</div>
+```
+
+</div>
+</details>
+
+<details>
+<summary>FormLayout SCSS</summary>
+<div>
+
+`src/app/form-layout/form-layout.component.scss`
+
+```scss
+.grid-layout {
+  display: grid;
+}
+```
+
+</div>
+</details>
