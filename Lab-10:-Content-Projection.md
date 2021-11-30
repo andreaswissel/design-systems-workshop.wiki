@@ -52,7 +52,7 @@ const Template: Story<FormLayoutComponent> = (args) => ({
 });
 ```
 
-Notice that we've implemented the template in the story function itself. Hencefor, we're able to use all the arguments passed to it. For example, we could specify a control, whose value can the be displayed in the template:
+Notice that we've implemented the template in the story function itself. Henceforth, we're able to use all the arguments passed to it. For example, we could specify a control, whose value can the be displayed in the template:
 
 ```diff
 DefaultFormLayout.args = {
