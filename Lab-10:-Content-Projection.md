@@ -140,8 +140,8 @@ const Template: Story<FormLayoutComponent & FormLayoutProps> = (args) => ({
   props: { args },
   template: `
   {{ args.myControl }}
-+  <app-form-layout>
--  <app-form-layout [columns]="args.columns">
+-  <app-form-layout>
++  <app-form-layout [columns]="args.columns">
     <app-form-element label="Username"></app-form-element>
     <app-form-element label="Password" type="password"></app-form-element>
   </app-form-layout>
