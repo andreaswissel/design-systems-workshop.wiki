@@ -336,7 +336,11 @@ DefaultIcon.args = {};
 
 ```html
 <button [attr.class]="type">
-  <app-icon [iconName]="icon" *ngIf="icon"></app-icon>
+  <app-icon
+    [iconName]="icon"
+    [iconColor]="getIconColor()"
+    *ngIf="icon"
+  ></app-icon>
   {{ label }}
 </button>
 ```
@@ -402,7 +406,7 @@ button {
 
 ```ts
 import { Component, Input, OnInit } from "@angular/core";
-import { IconName } from "@fortawesome/fontawesome-common-types";
+import { IconName } from "@fortawesome/fontawesome-svg-core";
 
 export type ButtonType = "primary" | "secondary";
 
@@ -419,11 +423,19 @@ export type ButtonType = "primary" | "secondary";
 export class ButtonComponent implements OnInit {
   @Input() public label: string = "Button Label";
   @Input() public type: ButtonType = "primary";
-  @Input() public icon: IconName | undefined = "fingerprint";
+  @Input() public icon: IconName | undefined;
 
   constructor() {}
 
   ngOnInit(): void {}
+
+  getIconColor() {
+    if (this.type == "primary") {
+      return "white";
+    } else {
+      return "black";
+    }
+  }
 }
 ```
 
