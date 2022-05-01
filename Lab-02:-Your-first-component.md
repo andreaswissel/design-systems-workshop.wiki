@@ -91,6 +91,6 @@ Next, change the template of the component (`src/app/button/button.component.htm
 - [x] In Figma, you should have a button component. You can verify that this component looks correct by going to the reference library and comparing your component.
 - [x] In Storybook, you should now see an additional story `Component / ButtonComponent`.
 - [x] In Storybook, the button component should display the label `Button Label`
-- [ ] In Storybook, the label input should be accessible via the controls panel
+- [x] In Storybook, the label input should be accessible via the controls panel
 
 _Hint: if you got lost, you can always check out the corresponding branch for the lab. need the solution, you can reset it by typing executing `git reset --hard origin/lab-2`_
