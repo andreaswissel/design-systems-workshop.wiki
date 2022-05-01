@@ -90,15 +90,12 @@ export class FormElementComponent implements OnInit, InputApi {
   @Input() label = 'Input Label';
 
   constructor() {
-+    // @ts-ignore
 +    this.uuid = crypto.randomUUID();
   }
 
   ngOnInit(): void {}
 }
 ```
-
-Since it isn't included in TypeScript's API yet, we also want to add a `@ts-ignore` here. This is fine for testing purposes, but shouldn't be shipped to production.
 
 Once everything is linked up, your `:hover` and `:focus` should be toggleable by the label and input alike:
 
