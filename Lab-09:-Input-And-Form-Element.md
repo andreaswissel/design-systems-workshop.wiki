@@ -379,7 +379,6 @@ export class FormElementComponent implements OnInit, InputApi {
   @Input() label = "Input Label";
 
   constructor() {
-    // @ts-ignore
     this.uuid = crypto.randomUUID();
   }
 
