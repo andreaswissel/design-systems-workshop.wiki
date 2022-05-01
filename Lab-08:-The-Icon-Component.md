@@ -83,6 +83,35 @@ export class IconComponent implements OnInit {
 +<fa-icon [icon]="iconName" [ngStyle]="{ color: iconColor }"></fa-icon>
 ```
 
+Then, we need to make the `IconModule` known to the stories file as well:
+
+`src/app/icon/icon.stories.ts`
+
+```diff
+import { IconComponent } from './icon.component';
+import { moduleMetadata, Story } from '@storybook/angular';
+import { IconModule } from './icon.module';
+
+const Template: Story<IconComponent> = (args) => ({
+  props: args,
+});
+
+export default {
+  title: 'Components/Icon',
+  component: IconComponent,
++  decorators: [
++    moduleMetadata({
++      imports: [IconModule],
++    }),
++  ],
+};
+
+export const DefaultIcon = Template.bind({});
+
+DefaultIcon.args = {};
+
+```
+
 If everything has worked out properly, your IconComponent story should look like this:
 
 [[lab-8-icon-component-story.png]]
