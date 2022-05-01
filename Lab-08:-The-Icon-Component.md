@@ -83,7 +83,7 @@ export class IconComponent implements OnInit {
 +<fa-icon [icon]="iconName" [ngStyle]="{ color: iconColor }"></fa-icon>
 ```
 
-Then, we need to make the `IconModule` known to the stories file as well:
+Then, we need to make the `IconModule` known to the stories file as well (we'll learn more on how this works in the next lab):
 
 `src/app/icon/icon.stories.ts`
 
