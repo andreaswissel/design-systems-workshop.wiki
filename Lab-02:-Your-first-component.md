@@ -17,13 +17,13 @@ We are now ready to create our first component. Let’s start with an easy one, 
 3. Design a button!
 
 Design specifications:
-
+```
 Background Color: Blue 400
 Border Color: Blue 700
 Foreground Color: White
 Text Size: 13px
 Text Padding: 11px 16px
-
+```
 Hint: by pressing <kbd>Alt</kbd> or entering the Inspect mode, you can check the spacing of an element to it's surrounding elements:
 
 [[lab-2-spacing-example.png]]
