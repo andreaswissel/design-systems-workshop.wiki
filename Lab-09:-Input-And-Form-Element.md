@@ -118,6 +118,42 @@ DefaultInput.argTypes = {
 
 This is helpful, when input values are optional and therefore could be undefined. We can then tell Storybook what control we need most often - in this case a simple `text` input.
 
+You might have noticed now, that the text in the input labels looks not very much like the one in Figma. That's because Storybook doesn't know anything about our global `styles.scss` yet. Let's change that!
+
+- [x] add `styles.css` import to `.storybook/preview.js`
+
+`.storybook/preview.js`
+```diff
++import "../src/styles.scss";
+import { setCompodocJson } from "@storybook/addon-docs/angular";
+import docJson from "../documentation.json";
+setCompodocJson(docJson);
+
+export const parameters = {
+  actions: { argTypesRegex: "^on[A-Z].*" },
+  controls: {
+    matchers: {
+      color: /(background|color)$/i,
+      date: /Date$/,
+    },
+  },
+  docs: { inlineStories: true },
+};
+```
+
+- [x] add a font for the body text in `_typo.scss`
+
+`src/styles/_typo.scss`
+```diff
+@import "colors";
+
++body {
++  font-family: "SF Pro Display", Arial, Helvetica, sans-serif;
++}
+
+...
+```
+
 # Self check
 
 - [x] The InputComponent with it's `hover` and `focus` states is implemented in Storybook
@@ -440,6 +476,91 @@ export default {
 export const DefaultFormElement = Template.bind({});
 
 DefaultFormElement.args = {};
+```
+
+</div>
+</details>
+
+<details>
+<summary>Storybook Config</summary>
+<div>
+
+`.storybook/preview.js`
+
+```js
+import "../src/styles.scss";
+import { setCompodocJson } from "@storybook/addon-docs/angular";
+import docJson from "../documentation.json";
+setCompodocJson(docJson);
+
+export const parameters = {
+  actions: { argTypesRegex: "^on[A-Z].*" },
+  controls: {
+    matchers: {
+      color: /(background|color)$/i,
+      date: /Date$/,
+    },
+  },
+  docs: { inlineStories: true },
+};
+```
+
+</div>
+</details>
+
+<details>
+<summary>Typo SCSS</summary>
+<div>
+
+`src/styles/_typo.scss`
+
+```scss
+@import "colors";
+
+body {
+  font-family: "SF Pro Display", Arial, Helvetica, sans-serif;
+}
+
+// Global typography
+
+@mixin body-typo() {
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 22px;
+  letter-spacing: 0em;
+  text-align: left;
+}
+
+@mixin heading-typo() {
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 21px;
+  letter-spacing: 0em;
+  text-align: left;
+}
+
+@mixin link-typo() {
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 22px;
+  text-align: left;
+  color: $blue-400;
+}
+
+body {
+  @include body-typo();
+}
+
+h1 {
+  @include heading-typo();
+}
+
+a {
+  @include link-typo();
+}
 ```
 
 </div>
