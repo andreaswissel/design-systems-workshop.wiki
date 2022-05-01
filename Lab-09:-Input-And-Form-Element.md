@@ -24,7 +24,7 @@ Try to figure out the component API on your own!
 `src/app/input/input.component.ts`
 
 ```ts
-  @Input() type: InputType = InputType.text;
+  @Input() inputType: InputType = InputType.text;
   @Input() placeholder: string | undefined;
   @Input() value: string | undefined;
   @Input() id?: string;
@@ -84,7 +84,7 @@ In modern browsers, we can use `crypto.randomUUID()` to generate a UUID:
 export class FormElementComponent implements OnInit, InputApi {
 +  uuid: string;
 
-  @Input() type: InputType = InputType.text;
+  @Input() inputType: InputType = InputType.text;
   @Input() placeholder?: string;
   @Input() value?: string;
   @Input() label = 'Input Label';
@@ -223,7 +223,7 @@ export enum InputType {
 }
 
 export interface InputApi {
-  type: InputType;
+  inputType: InputType;
   placeholder?: string;
   value?: string;
 }
@@ -234,7 +234,7 @@ export interface InputApi {
   styleUrls: ["./input.component.scss"],
 })
 export class InputComponent implements OnInit {
-  @Input() type: InputType = InputType.text;
+  @Input() inputType: InputType = InputType.text;
   @Input() placeholder = "Input Placeholder";
   @Input() value = "";
   @Input() id?: string;
@@ -373,7 +373,7 @@ import { InputApi, InputType } from "../input/input.component";
 export class FormElementComponent implements OnInit, InputApi {
   uuid: string;
 
-  @Input() type: InputType = InputType.text;
+  @Input() inputType: InputType = InputType.text;
   @Input() placeholder?: string;
   @Input() value?: string;
   @Input() label = "Input Label";
