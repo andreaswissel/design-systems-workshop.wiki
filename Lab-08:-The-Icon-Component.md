@@ -191,7 +191,6 @@ export class ButtonModule {}
 import { ButtonComponent } from './button.component';
 -import { Story } from '@storybook/angular';
 +import { moduleMetadata, Story } from '@storybook/angular';
-+import { IconModule } from '../icon/icon.module';
 +import { ButtonModule } from './button.module';
 
 const Template: Story<ButtonComponent> = (args) => ({
@@ -203,7 +202,7 @@ export default {
   component: ButtonComponent,
 +  decorators: [
 +    moduleMetadata({
-+      imports: [IconModule, ButtonModule],
++      imports: [ButtonModule],
 +    }),
 +  ],
 };
