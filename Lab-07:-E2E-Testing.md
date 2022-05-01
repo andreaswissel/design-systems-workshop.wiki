@@ -183,12 +183,12 @@ declare global {
       visitComponentStory(
         componentName: string,
         storyName: string
-      ): Chainable<Window>;
+      ): Chainable<AUTWindow>;
       visitComponentStoryWithArgs(
         componentName: string,
         storyName: string,
         args: { [key: string]: any }
-      ): Chainable<Window>;
+      ): Chainable<AUTWindow>;
     }
   }
 }
