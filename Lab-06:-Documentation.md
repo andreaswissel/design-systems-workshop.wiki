@@ -146,6 +146,21 @@ See the <a href="https://storybook.js.org/docs/react/writing-docs/mdx" target="_
 
 ```
 
+To make sure the component actually shows up without any import errors, we need to add the `ButtonComponent` to the it's modules exports:
+```diff 
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ButtonComponent } from './button.component';
+
+@NgModule({
+  declarations: [ButtonComponent],
+  imports: [CommonModule],
++  exports: [ButtonComponent],
+})
+export class ButtonModule {}
+
+```
+
 Alright - quite a lot to learn here! Let's unravel this, shall we?
 Since Storybook spins up a separate Angular app for all components it renders, we need to make sure this app knows about our component and/or module as well. Usually, this is handled by Storybook. But since we now set up the canvas on our own, we need to use the `moduleMetadata` decorator, to hand over some information. In particular, this means extending the `imports` part of the `NgModule` that Storybook is creating for us.
 The second thing to learn here is the `parameters` attribute of the `Meta` block. With this attribute, we can configure what's happening on the screen, when Storybook is rendering this story. Since this story is only about the documentation part and we assemble the `Canvas` manually, we can safely assume that we can get rid of the `Canvas` tab at the top.
