@@ -174,6 +174,8 @@ If everything went right, your story should now look like this:
 
 Remember: you can implement additional controls that don't belong directly to the story's component!
 
+- [x] Bonus level: Try to implement a form heading through a `<legend>` tag
+
 # Self check
 
 - [x] The FormLayoutComponent should show up with two projected inputs: Username, Password
