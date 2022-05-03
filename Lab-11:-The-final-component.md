@@ -212,7 +212,8 @@ See [the ControlValueAccessor docs](https://angular.io/api/forms/ControlValueAcc
 
 ```html
 <h1>{{ title }}</h1>
-<ng-content></ng-content>```
+<ng-content></ng-content>
+```
 
 </div>
 </details>
