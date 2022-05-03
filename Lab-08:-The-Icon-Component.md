@@ -69,7 +69,7 @@ import { Component, Input, OnInit } from '@angular/core';
 })
 export class IconComponent implements OnInit {
 +  @Input() public iconName: IconName = 'fingerprint';
-+  @Input() public iconColor: string | undefined;
++  @Input() public iconColor: string = 'blue';
 
   constructor() {}
 
@@ -264,7 +264,7 @@ import { IconName } from "@fortawesome/fontawesome-svg-core";
 })
 export class IconComponent implements OnInit {
   @Input() iconName: IconName = "fingerprint";
-  @Input() iconColor: "string" | undefined;
+  @Input() iconColor: "string" = 'blue';
 
   constructor() {}
 
