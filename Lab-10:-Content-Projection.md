@@ -283,15 +283,16 @@ export class FormLayoutModule {}
 `src/app/form-layout/form-layout.component.ts`
 
 ```ts
-import { Component, Input, OnInit } from "@angular/core";
+import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
-  selector: "app-form-layout",
-  templateUrl: "./form-layout.component.html",
-  styleUrls: ["./form-layout.component.scss"],
+  selector: 'app-form-layout',
+  templateUrl: './form-layout.component.html',
+  styleUrls: ['./form-layout.component.scss'],
 })
 export class FormLayoutComponent implements OnInit {
   @Input() columns = 1;
+  @Input() heading = 'Form Heading';
 
   constructor() {}
 
