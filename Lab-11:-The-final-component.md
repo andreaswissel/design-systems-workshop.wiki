@@ -8,7 +8,7 @@ This is it! The final strech, the last mile, the finishing line! We will now imp
 
 This is the background layer of our `LoginComponent`. It should contain a heading element and a slot for content projection.
 
-- [x] Use the `FormLayoutComponent` to display and layout the inputs
+- [x] Use the `FormLayoutComponent` to display and layout the inputs in the `LoginComponent`
 
 We've done this once before - see the `FormLayoutComponent` stories for reference!
 
