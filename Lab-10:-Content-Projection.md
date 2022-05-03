@@ -210,10 +210,12 @@ const Template: Story<FormLayoutComponent & FormLayoutProps> = (args) => ({
   <app-form-layout [columns]="args.columns" [heading]="args.heading">
     <app-form-element [label]="args.userInput.label"
                       [placeholder]="args.userInput.placeholder"
-                      [value]="args.userInput.value"></app-form-element>
+                      [value]="args.userInput.value"
+                      [type]="args.userInput.inputType"></app-form-element>
     <app-form-element [label]="args.passwordInput.label"
                       [placeholder]="args.passwordInput.placeholder"
-                      [value]="args.passwordInput.value"></app-form-element>
+                      [value]="args.passwordInput.value"
+                      [type]="args.passwordInput.inputType"></app-form-element>
   </app-form-layout>
   `,
 });
