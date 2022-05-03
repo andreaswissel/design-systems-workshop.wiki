@@ -327,21 +327,6 @@ export class CardModule {}
 </div>
 </details>
 
-
-<details>
-<summary>Card Component HTML</summary>
-<div>
-
-`src/app/card/card.component.html`
-
-```html
-<h1>{{ title }}</h1>
-<ng-content></ng-content>```
-
-</div>
-</details>
-
-
 <details>
 <summary>Form Element HTML</summary>
 <div>
@@ -410,8 +395,14 @@ export class InputComponent implements OnInit {
 `src/app/input/input.component.ts`
 
 ```ts
-<h1>{{ title }}</h1>
-<ng-content></ng-content>```
+<input
+  [type]="inputType"
+  [placeholder]="placeholder"
+  [value]="value"
+  [attr.id]="id"
+  #input
+/>
+```
 
 </div>
 </details>
