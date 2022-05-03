@@ -201,3 +201,433 @@ Can you spot and fix the issues? Try it yourself!
 
 Just passing the input's value around is fine for testing purposes, but it won't stand the test of time in a real world application. What we really want here is Angular's `ControlValueAccessor`. Try and implement it on your own!
 See [the ControlValueAccessor docs](https://angular.io/api/forms/ControlValueAccessor) for reference.
+
+
+
+<details>
+<summary>Card Component HTML</summary>
+<div>
+
+`src/app/card/card.component.html`
+
+```html
+<h1>{{ title }}</h1>
+<ng-content></ng-content>```
+
+</div>
+</details>
+
+<details>
+<summary>Card Component SCSS</summary>
+<div>
+
+`src/app/card/card.component.scss`
+
+```scss
+@import "../../styles/colors";
+@import "../../styles/effects";
+@import "../../styles/typo";
+
+:host {
+  background-color: $white;
+  border: 1px solid $gray-100;
+
+  min-width: 300px;
+
+  border-radius: 10px;
+  display: inline-flex;
+  flex-direction: column;
+  padding: 24px;
+
+  @include elevated-shadow();
+}
+
+h1 {
+  margin-top: 8px;
+  @include heading-typo();
+}
+```
+
+</div>
+</details>
+
+<details>
+<summary>Card Component TS</summary>
+<div>
+
+`src/app/card/card.component.ts`
+
+```ts
+import { Component, Input, OnInit } from '@angular/core';
+
+@Component({
+  selector: 'app-card',
+  templateUrl: './card.component.html',
+  styleUrls: ['./card.component.scss'],
+})
+export class CardComponent implements OnInit {
+  @Input() title?: string;
+
+  constructor() {}
+
+  ngOnInit(): void {}
+}
+```
+
+</div>
+</details>
+
+<details>
+<summary>Card Component Stories</summary>
+<div>
+
+`src/app/card/card.stories.ts`
+
+```ts
+import { CardComponent } from './card.component';
+import { Story } from '@storybook/angular';
+
+const Template: Story<CardComponent> = (args) => ({
+  props: args,
+});
+
+export default {
+  title: 'Components/Card',
+  component: CardComponent,
+};
+
+export const DefaultCard = Template.bind({});
+
+DefaultCard.args = {};
+```
+
+</div>
+</details>
+
+<details>
+<summary>Card Component Module</summary>
+<div>
+
+`src/app/card/card.module.ts`
+
+```ts
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { CardComponent } from './card.component';
+
+@NgModule({
+  declarations: [CardComponent],
+  imports: [CommonModule],
+  exports: [CardComponent],
+})
+export class CardModule {}
+```
+
+</div>
+</details>
+
+
+<details>
+<summary>Card Component HTML</summary>
+<div>
+
+`src/app/card/card.component.html`
+
+```html
+<h1>{{ title }}</h1>
+<ng-content></ng-content>```
+
+</div>
+</details>
+
+
+<details>
+<summary>Form Element HTML</summary>
+<div>
+
+`src/app/form-element/form-element.component.html`
+
+```diff
+<input
+  [type]="inputType"
+  [placeholder]="placeholder"
+  [value]="value"
+  [attr.id]="id"
++  #input
+/>
+```
+
+</div>
+</details>
+
+
+<details>
+<summary>Input Component HTML</summary>
+<div>
+
+`src/app/input/input.component.html`
+
+```diff
+-import { Component, Input, OnInit } from '@angular/core';
++import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
+
+export enum InputType {
+  button = 'button',
+  checkbox = 'checkbox',
+  color = 'color',
+  date = 'date',
+  datetimelocal = 'datetime-local',
+...
+```
+
+```diff
+export class InputComponent implements OnInit {
+  @Input() inputType: InputType = InputType.text;
+  @Input() placeholder = 'Input Placeholder';
+  @Input() value = '';
+  @Input() id?: string;
+
++  @ViewChild('input', { static: false }) input!: ElementRef<HTMLInputElement>;
+
+  constructor() {}
+
+  ngOnInit(): void {}
+
++  get text(): string {
++    return this.input.nativeElement.value;
++  }
+}
+```
+
+</div>
+</details>
+
+<details>
+<summary>Input Component TS</summary>
+<div>
+
+`src/app/input/input.component.ts`
+
+```ts
+<h1>{{ title }}</h1>
+<ng-content></ng-content>```
+
+</div>
+</details>
+
+<details>
+<summary>Login Component HTML</summary>
+<div>
+
+`src/app/login/login.component.html`
+
+```html
+<app-card [title]="'Login'">
+  <app-form-layout [columns]="1">
+    <app-form-element
+      [inputType]="'text'"
+      [label]="'Username'"
+      [placeholder]="'jane.doe@gmail.com'"
+      #user
+    ></app-form-element>
+    <app-form-element
+      [inputType]="'password'"
+      [label]="'Password'"
+      [placeholder]="'secure123'"
+      #pw
+    ></app-form-element>
+  </app-form-layout>
+  <app-button
+    [label]="'Submit'"
+    (click)="login(user.text, pw.text)"
+  ></app-button>
+</app-card>
+```
+
+</div>
+</details>
+
+<details>
+<summary>Login Component SCSS</summary>
+<div>
+
+`src/app/login/login.component.scss`
+
+```scss
+app-button {
+  margin-left: auto;
+  margin-top: 30px;
+}
+```
+
+</div>
+</details>
+
+<details>
+<summary>Login Component TS</summary>
+<div>
+
+`src/app/login/login.component.ts`
+
+```ts
+import { Component, OnInit } from '@angular/core';
+import { LoginService } from './login.service';
+
+@Component({
+  selector: 'app-login',
+  templateUrl: './login.component.html',
+  styleUrls: ['./login.component.scss'],
+})
+export class LoginComponent implements OnInit {
+  constructor(private loginService: LoginService) {}
+
+  ngOnInit(): void {}
+
+  login(username: string, password: string) {
+    this.loginService
+      .login(username, password)
+      .subscribe((result) => console.log(result));
+  }
+}
+
+```
+
+</div>
+</details>
+
+<details>
+<summary>Login Module</summary>
+<div>
+
+`src/app/login/login.module.ts`
+
+```ts
+import { CommonModule } from '@angular/common';
+import { NgModule } from '@angular/core';
+import { ButtonModule } from '../button/button.module';
+import { CardModule } from '../card/card.module';
+import { FormElementModule } from '../form-element/form-element.module';
+import { FormLayoutModule } from '../form-layout/form-layout.module';
+import { LoginComponent } from './login.component';
+import { LoginService } from './login.service';
+import { MockLoginService } from './mocks/mock-login.service';
+
+@NgModule({
+  declarations: [LoginComponent],
+  imports: [
+    CommonModule,
+    FormLayoutModule,
+    FormElementModule,
+    ButtonModule,
+    CardModule,
+  ],
+  exports: [LoginComponent],
+})
+export class LoginModule {}
+```
+
+</div>
+</details>
+
+<details>
+<summary>Login Stories</summary>
+<div>
+
+`src/app/login/login.stories.ts`
+
+```ts
+
+<details>
+<summary>Login Service</summary>
+<div>
+
+`src/app/login/login.service.ts`
+
+```ts
+<h1>{{ title }}</h1>
+<ng-content></ng-content>```
+
+</div>
+</details>
+import { LoginComponent } from './login.component';
+import { moduleMetadata, Story } from '@storybook/angular';
+import { LoginModule } from './login.module';
+import { LoginService } from './login.service';
+import { MockLoginService } from './mocks/mock-login.service';
+
+const Template: Story<LoginComponent> = (args) => ({
+  props: args,
+});
+
+export default {
+  title: 'Components/Login',
+  component: LoginComponent,
+  decorators: [
+    moduleMetadata({
+      imports: [LoginModule],
+      providers: [
+        {
+          provide: LoginService,
+          useClass: MockLoginService,
+        },
+      ],
+    }),
+  ],
+};
+
+export const DefaultLogin = Template.bind({});
+
+DefaultLogin.args = {};
+```
+
+</div>
+</details>
+
+<details>
+<summary>Login Service</summary>
+<div>
+
+`src/app/login/login.service.ts`
+
+```ts
+import { Injectable } from '@angular/core';
+import { Observable, throwError } from 'rxjs';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class LoginService {
+  login(username: string, password: string): Observable<boolean> {
+    return throwError(() => new Error('Not implemented.'));
+  }
+}
+```
+
+</div>
+</details>
+
+<details>
+<summary>Login Service Mock</summary>
+<div>
+
+`src/app/login/mocks/mock-login.service.ts`
+
+```ts
+import { Injectable } from '@angular/core';
+import { Observable, of } from 'rxjs';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class MockLoginService {
+  login(username: string, password: string): Observable<boolean> {
+    return of(!!username && username === password);
+  }
+}
+```
+
+</div>
+</details>
+
+
+
