@@ -71,7 +71,7 @@ Storybook should now upen up simultaneously.
 - [x] Add a new test
 
 We don't want things to get cluttered, so we will now add a new file for our button component tests.
-Create a new file called `cypress/integration/button.spec.ts` and add the following contents:
+Create a new file called `cypress/e2e/button.cy.ts` and add the following contents:
 
 ```ts
 describe("The ButtonComponent", () => {
@@ -122,7 +122,7 @@ In the Cypress control panel, run your new test. Your result should look like th
 <summary>Button spec file</summary>
 <div>
 
-`cypress/integration/button.spec.ts`
+`cypress/e2e/button.cy.ts`
 
 ```ts
 describe("The ButtonComponent", () => {
@@ -142,11 +142,11 @@ describe("The ButtonComponent", () => {
 <summary>Support file</summary>
 <div>
 
-`cypress/support/index.ts`
+`cypress/support/e2e.ts`
 
 ```ts
 // ***********************************************************
-// This example support/index.js is processed and
+// This example support/e2e.ts is processed and
 // loaded automatically before your test files.
 //
 // This is a great place to put global configuration and
@@ -161,11 +161,36 @@ describe("The ButtonComponent", () => {
 // ***********************************************************
 
 // When a command from ./commands is ready to use, import with `import './commands'` syntax
-import "./commands";
+import './commands';
 ```
 
 </div>
 </details>
+
+<details>
+<summary>Cypress Config</summary>
+<div>
+
+```diff
+import { defineConfig } from 'cypress';
+
+export default defineConfig({
+  e2e: {
+    baseUrl: 'http://localhost:4200',
+-    supportFile: true,
+  },
+
+  component: {
+    devServer: {
+      framework: 'angular',
+      bundler: 'webpack',
+    },
+    specPattern: '**/*.cy.ts',
+  },
+});
+```
+
+</div>
 
 <details>
 <summary>Commands file</summary>
