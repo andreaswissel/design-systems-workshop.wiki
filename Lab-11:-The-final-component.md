@@ -528,19 +528,6 @@ export class LoginModule {}
 `src/app/login/login.stories.ts`
 
 ```ts
-
-<details>
-<summary>Login Service</summary>
-<div>
-
-`src/app/login/login.service.ts`
-
-```ts
-<h1>{{ title }}</h1>
-<ng-content></ng-content>```
-
-</div>
-</details>
 import { LoginComponent } from './login.component';
 import { moduleMetadata, Story } from '@storybook/angular';
 import { LoginModule } from './login.module';
