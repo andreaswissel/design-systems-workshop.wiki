@@ -38,7 +38,7 @@ This test will fail, but this is intended. Since our page does not contain the s
 
 - [x] Fix the test
 
-Open up `cypress/integration/spec.ts` in your IDE and edit the contents:
+Open up `cypress/e2e/spec.cy.ts` in your IDE and edit the contents:
 
 ```diff
 describe('My First Test', () => {
