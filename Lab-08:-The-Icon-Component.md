@@ -19,7 +19,7 @@ and press <kbd>Space</kbd> to select all free icons to be installed. After that,
 Execute the following commands:
 
 ```sh
-ng g @ngx-storybook/schematics:c icon
+ng g @ngx-storybook/schematics:component icon
 ```
 
 - [x] Include the FontAwesome icon packs in the IconModule
