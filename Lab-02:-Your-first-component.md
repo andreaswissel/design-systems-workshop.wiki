@@ -51,7 +51,7 @@ The folder is located in `src/`. Restart storybook after deleting this folder.
 - [x] Next, go to your console and run:
 
 ```sh
-ng g @ngx-storybook/schematics:c button
+ng g @ngx-storybook/schematics:component button
 ```
 
 This command creates a new Angular module, component and stories file for the `button` component. Hint: `ng g` is a shorthand for `ng generate`.
