@@ -370,9 +370,9 @@ DefaultIcon.args = {};
 @import "../../styles/colors";
 
 button {
-  background: #0085fc;
+  background: $blue-400;
 
-  border: 1px solid #0357a3;
+  border: 1px solid $blue-700;
   box-sizing: border-box;
   box-shadow: inset 0px 2px 0px rgba(202, 230, 255, 0.15);
   border-radius: 5px;
