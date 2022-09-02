@@ -141,18 +141,6 @@ export const parameters = {
 };
 ```
 
-- [x] add a font for the body text in `_typo.scss`
-
-`src/styles/_typo.scss`
-```diff
-@import "colors";
-
-+body {
-+  font-family: "SF Pro Display", Arial, Helvetica, sans-serif;
-+}
-
-...
-```
 
 # Self check
 
@@ -508,60 +496,4 @@ export const parameters = {
 </div>
 </details>
 
-<details>
-<summary>Typo SCSS</summary>
-<div>
 
-`src/styles/_typo.scss`
-
-```scss
-@import "colors";
-
-body {
-  font-family: "SF Pro Display", Arial, Helvetica, sans-serif;
-}
-
-// Global typography
-
-@mixin body-typo() {
-  font-size: 14px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 22px;
-  letter-spacing: 0em;
-  text-align: left;
-}
-
-@mixin heading-typo() {
-  font-size: 18px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 21px;
-  letter-spacing: 0em;
-  text-align: left;
-}
-
-@mixin link-typo() {
-  font-size: 14px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 22px;
-  text-align: left;
-  color: $blue-400;
-}
-
-body {
-  @include body-typo();
-}
-
-h1 {
-  @include heading-typo();
-}
-
-a {
-  @include link-typo();
-}
-```
-
-</div>
-</details>
