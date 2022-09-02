@@ -8,7 +8,7 @@ There's two nice examples in our component library already. Since we've worked o
 - [x] Generate a FormLayoutComponent
 
 ```sh
-ng g @ngx-storybook/schematics:c form-layout
+ng g @ngx-storybook/schematics:component form-layout
 ```
 
 We will use this component as a simple container for our `FormElementComponent`s.
