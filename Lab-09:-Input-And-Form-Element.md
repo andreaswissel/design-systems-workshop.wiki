@@ -9,7 +9,7 @@ But first, let's start on the atomic level, with the `InputComponent`
 - [x] Generate the InputComponent
 
 ```sh
-ng g @ngx-storybook/schematics:c input
+ng g @ngx-storybook/schematics:component input
 ```
 
 - [x] Implement the input component according to the specification in the Figma reference library
@@ -44,7 +44,7 @@ Next, we want to generate a component that wraps the input and adds a label to i
 _Hint: This can be checked at compile time by implementing an interface!_
 
 ```sh
-ng g @ngx-storybook/schematics:c form-element
+ng g @ngx-storybook/schematics:component form-element
 ```
 
 - [x] Implement hover and focus state
