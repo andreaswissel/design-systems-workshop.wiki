@@ -348,10 +348,10 @@ export class CardModule {}
 
 
 <details>
-<summary>Input Component HTML</summary>
+<summary>Input Component TS</summary>
 <div>
 
-`src/app/input/input.component.html`
+`src/app/input/input.component.ts`
 
 ```diff
 -import { Component, Input, OnInit } from '@angular/core';
@@ -389,10 +389,10 @@ export class InputComponent implements OnInit {
 </details>
 
 <details>
-<summary>Input Component TS</summary>
+<summary>Input Component HTML</summary>
 <div>
 
-`src/app/input/input.component.ts`
+`src/app/input/input.component.html`
 
 ```ts
 <input
