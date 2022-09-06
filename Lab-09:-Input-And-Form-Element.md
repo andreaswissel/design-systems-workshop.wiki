@@ -469,31 +469,5 @@ DefaultFormElement.args = {};
 </div>
 </details>
 
-<details>
-<summary>Storybook Config</summary>
-<div>
-
-`.storybook/preview.js`
-
-```js
-import "../src/styles.scss";
-import { setCompodocJson } from "@storybook/addon-docs/angular";
-import docJson from "../documentation.json";
-setCompodocJson(docJson);
-
-export const parameters = {
-  actions: { argTypesRegex: "^on[A-Z].*" },
-  controls: {
-    matchers: {
-      color: /(background|color)$/i,
-      date: /Date$/,
-    },
-  },
-  docs: { inlineStories: true },
-};
-```
-
-</div>
-</details>
 
 
