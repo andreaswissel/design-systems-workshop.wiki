@@ -120,26 +120,6 @@ This is helpful, when input values are optional and therefore could be undefined
 
 You might have noticed now, that the text in the input labels looks not very much like the one in Figma. That's because Storybook doesn't know anything about our global `styles.scss` yet. Let's change that!
 
-- [x] add `styles.css` import to `.storybook/preview.js`
-
-`.storybook/preview.js`
-```diff
-+import "../src/styles.scss";
-import { setCompodocJson } from "@storybook/addon-docs/angular";
-import docJson from "../documentation.json";
-setCompodocJson(docJson);
-
-export const parameters = {
-  actions: { argTypesRegex: "^on[A-Z].*" },
-  controls: {
-    matchers: {
-      color: /(background|color)$/i,
-      date: /Date$/,
-    },
-  },
-  docs: { inlineStories: true },
-};
-```
 
 
 # Self check
