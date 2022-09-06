@@ -328,10 +328,10 @@ export class CardModule {}
 </details>
 
 <details>
-<summary>Form Element HTML</summary>
+<summary>Input Component HTML</summary>
 <div>
 
-`src/app/form-element/form-element.component.html`
+`src/app/input/input.component.html`
 
 ```diff
 <input
