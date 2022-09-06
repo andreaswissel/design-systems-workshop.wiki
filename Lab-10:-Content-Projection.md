@@ -72,7 +72,7 @@ However, there's a catch: The current type for this story function only allows f
 -  props: args,
 +  props: { args },
   template: `
-  {{ args.myControl }}
++  <legend>{{ args.myControl }}</legend>
   <app-form-layout>
     <app-form-element label="Username"></app-form-element>
     <app-form-element label="Password" type="password"></app-form-element>
