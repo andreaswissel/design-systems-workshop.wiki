@@ -321,7 +321,7 @@ export class FormLayoutComponent implements OnInit {
 <legend>{{ heading }}</legend>
 <div
   class="grid-layout"
-  [attr.grid-template-columns]="templateColumnsString"
+  [style.grid-template-columns]="templateColumnsString"
 >
   <ng-content></ng-content>
 </div>
