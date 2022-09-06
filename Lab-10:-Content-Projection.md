@@ -46,7 +46,7 @@ const Template: Story<FormLayoutComponent> = (args) => ({
 +  template: `
 +  <app-form-layout>
 +    <app-form-element label="Username"></app-form-element>
-+    <app-form-element label="Password" type="password"></app-form-element>
++    <app-form-element label="Password" inputType="password"></app-form-element>
 +  </app-form-layout>
 +  `,
 });
@@ -75,7 +75,7 @@ However, there's a catch: The current type for this story function only allows f
 +  <legend>{{ args.myControl }}</legend>
   <app-form-layout>
     <app-form-element label="Username"></app-form-element>
-    <app-form-element label="Password" type="password"></app-form-element>
+    <app-form-element label="Password" inputType="password"></app-form-element>
   </app-form-layout>
   `,
 });
@@ -143,7 +143,7 @@ const Template: Story<FormLayoutComponent & FormLayoutProps> = (args) => ({
 -  <app-form-layout>
 +  <app-form-layout [columns]="args.columns">
     <app-form-element label="Username"></app-form-element>
-    <app-form-element label="Password" type="password"></app-form-element>
+    <app-form-element label="Password" inputType="password"></app-form-element>
   </app-form-layout>
   `,
 });
@@ -211,11 +211,11 @@ const Template: Story<FormLayoutComponent & FormLayoutProps> = (args) => ({
     <app-form-element [label]="args.userInput.label"
                       [placeholder]="args.userInput.placeholder"
                       [value]="args.userInput.value"
-                      [type]="args.userInput.inputType"></app-form-element>
+                      [inputType]="args.userInput.inputType"></app-form-element>
     <app-form-element [label]="args.passwordInput.label"
                       [placeholder]="args.passwordInput.placeholder"
                       [value]="args.passwordInput.value"
-                      [type]="args.passwordInput.inputType"></app-form-element>
+                      [inputType]="args.passwordInput.inputType"></app-form-element>
   </app-form-layout>
   `,
 });
