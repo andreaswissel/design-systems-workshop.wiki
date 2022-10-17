@@ -201,3 +201,20 @@ Can you spot and fix the issues? Try it yourself!
 
 Just passing the input's value around is fine for testing purposes, but it won't stand the test of time in a real world application. What we really want here is Angular's `ControlValueAccessor`. Try and implement it on your own!
 See [the ControlValueAccessor docs](https://angular.io/api/forms/ControlValueAccessor) for reference.
+
+# Solutions
+
+<details>
+<summary>FormLayout SCSS</summary>
+<div>
+
+`src/app/form-layout/form-layout.component.scss`
+
+```scss
+.grid-layout {
+  display: grid;
+}
+```
+
+</div>
+</details>
