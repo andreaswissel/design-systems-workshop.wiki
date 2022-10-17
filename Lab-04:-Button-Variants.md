@@ -14,7 +14,7 @@ To rename the component, double click it in the layer explorer:
 
 - [x] Next, go to the `Design` panel in Figma, and create a new component variant.
 
-[[lab-4-new-variant.png]]
+[[lab-4-new-variant-update.png]]
 
 [[lab-4-new-variant-created.png]]
 
