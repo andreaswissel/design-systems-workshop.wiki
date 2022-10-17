@@ -17,13 +17,14 @@ We are now ready to create our first component. Let’s start with an easy one, 
 3. Design a button!
 
 Design specifications:
-
+```
 Background Color: Blue 400
 Border Color: Blue 700
 Foreground Color: White
 Text Size: 13px
 Text Padding: 11px 16px
-
+Border radius: 5px
+```
 Hint: by pressing <kbd>Alt</kbd> or entering the Inspect mode, you can check the spacing of an element to it's surrounding elements:
 
 [[lab-2-spacing-example.png]]
@@ -51,7 +52,7 @@ The folder is located in `src/`. Restart storybook after deleting this folder.
 - [x] Next, go to your console and run:
 
 ```sh
-ng g @ngx-storybook/schematics:c button
+ng g @ngx-storybook/schematics:component button
 ```
 
 This command creates a new Angular module, component and stories file for the `button` component. Hint: `ng g` is a shorthand for `ng generate`.
@@ -91,6 +92,6 @@ Next, change the template of the component (`src/app/button/button.component.htm
 - [x] In Figma, you should have a button component. You can verify that this component looks correct by going to the reference library and comparing your component.
 - [x] In Storybook, you should now see an additional story `Component / ButtonComponent`.
 - [x] In Storybook, the button component should display the label `Button Label`
-- [ ] In Storybook, the label input should be accessible via the controls panel
+- [x] In Storybook, the label input should be accessible via the controls panel
 
 _Hint: if you got lost, you can always check out the corresponding branch for the lab. need the solution, you can reset it by typing executing `git reset --hard origin/lab-2`_

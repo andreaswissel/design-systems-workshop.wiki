@@ -18,7 +18,7 @@ ng add @cypress/schematic
 
 You will be prompted by the CLI twice:
 
-1. Answer `The package @cypress/schematic@1.6.0 will be installed and executed. Would you like to proceed?` with `Yes`.
+1. Answer `The package @cypress/schematic@2.1.1 will be installed and executed. Would you like to proceed?` with `Yes`.
 2. Answer `Would you like the default ng e2e command to use Cypress?` with `Yes`.
 
 This will add Cypress to the project and overwrite the default `ng e2e` command. This is only relevant in projects that use an Angular CLI version prior to version 13.
@@ -38,7 +38,7 @@ This test will fail, but this is intended. Since our page does not contain the s
 
 - [x] Fix the test
 
-Open up `cypress/integration/spec.ts` in your IDE and edit the contents:
+Open up `cypress/e2e/spec.cy.ts` in your IDE and edit the contents:
 
 ```diff
 describe('My First Test', () => {
@@ -71,7 +71,7 @@ Storybook should now upen up simultaneously.
 - [x] Add a new test
 
 We don't want things to get cluttered, so we will now add a new file for our button component tests.
-Create a new file called `cypress/integration/button.spec.ts` and add the following contents:
+Create a new file called `cypress/e2e/button.cy.ts` and add the following contents:
 
 ```ts
 describe("The ButtonComponent", () => {
@@ -122,7 +122,7 @@ In the Cypress control panel, run your new test. Your result should look like th
 <summary>Button spec file</summary>
 <div>
 
-`cypress/integration/button.spec.ts`
+`cypress/e2e/button.cy.ts`
 
 ```ts
 describe("The ButtonComponent", () => {
@@ -142,11 +142,11 @@ describe("The ButtonComponent", () => {
 <summary>Support file</summary>
 <div>
 
-`cypress/support/index.ts`
+`cypress/support/e2e.ts`
 
 ```ts
 // ***********************************************************
-// This example support/index.js is processed and
+// This example support/e2e.ts is processed and
 // loaded automatically before your test files.
 //
 // This is a great place to put global configuration and
@@ -161,11 +161,36 @@ describe("The ButtonComponent", () => {
 // ***********************************************************
 
 // When a command from ./commands is ready to use, import with `import './commands'` syntax
-import "./commands";
+import './commands';
 ```
 
 </div>
 </details>
+
+<details>
+<summary>Cypress Config</summary>
+<div>
+
+```diff
+import { defineConfig } from 'cypress';
+
+export default defineConfig({
+  e2e: {
+    baseUrl: 'http://localhost:4200',
+-    supportFile: true,
+  },
+
+  component: {
+    devServer: {
+      framework: 'angular',
+      bundler: 'webpack',
+    },
+    specPattern: '**/*.cy.ts',
+  },
+});
+```
+
+</div>
 
 <details>
 <summary>Commands file</summary>
@@ -183,12 +208,12 @@ declare global {
       visitComponentStory(
         componentName: string,
         storyName: string
-      ): Chainable<Window>;
+      ): Chainable<AUTWindow>;
       visitComponentStoryWithArgs(
         componentName: string,
         storyName: string,
         args: { [key: string]: any }
-      ): Chainable<Window>;
+      ): Chainable<AUTWindow>;
     }
   }
 }

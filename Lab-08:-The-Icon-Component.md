@@ -19,7 +19,7 @@ and press <kbd>Space</kbd> to select all free icons to be installed. After that,
 Execute the following commands:
 
 ```sh
-ng g @ngx-storybook/schematics:c icon
+ng g @ngx-storybook/schematics:component icon
 ```
 
 - [x] Include the FontAwesome icon packs in the IconModule
@@ -69,7 +69,7 @@ import { Component, Input, OnInit } from '@angular/core';
 })
 export class IconComponent implements OnInit {
 +  @Input() public iconName: IconName = 'fingerprint';
-+  @Input() public iconColor: string | undefined;
++  @Input() public iconColor: string = 'blue';
 
   constructor() {}
 
@@ -81,6 +81,35 @@ export class IconComponent implements OnInit {
 
 ```diff
 +<fa-icon [icon]="iconName" [ngStyle]="{ color: iconColor }"></fa-icon>
+```
+
+Then, we need to make the `IconModule` known to the stories file as well (we'll learn more on how this works in the next lab):
+
+`src/app/icon/icon.stories.ts`
+
+```diff
+import { IconComponent } from './icon.component';
+import { moduleMetadata, Story } from '@storybook/angular';
+import { IconModule } from './icon.module';
+
+const Template: Story<IconComponent> = (args) => ({
+  props: args,
+});
+
+export default {
+  title: 'Components/Icon',
+  component: IconComponent,
++  decorators: [
++    moduleMetadata({
++      imports: [IconModule],
++    }),
++  ],
+};
+
+export const DefaultIcon = Template.bind({});
+
+DefaultIcon.args = {};
+
 ```
 
 If everything has worked out properly, your IconComponent story should look like this:
@@ -162,7 +191,6 @@ export class ButtonModule {}
 import { ButtonComponent } from './button.component';
 -import { Story } from '@storybook/angular';
 +import { moduleMetadata, Story } from '@storybook/angular';
-+import { IconModule } from '../icon/icon.module';
 +import { ButtonModule } from './button.module';
 
 const Template: Story<ButtonComponent> = (args) => ({
@@ -174,7 +202,7 @@ export default {
   component: ButtonComponent,
 +  decorators: [
 +    moduleMetadata({
-+      imports: [IconModule, ButtonModule],
++      imports: [ButtonModule],
 +    }),
 +  ],
 };
@@ -236,7 +264,7 @@ import { IconName } from "@fortawesome/fontawesome-svg-core";
 })
 export class IconComponent implements OnInit {
   @Input() iconName: IconName = "fingerprint";
-  @Input() iconColor: "string" | undefined;
+  @Input() iconColor: "string" = 'blue';
 
   constructor() {}
 
@@ -342,9 +370,9 @@ DefaultIcon.args = {};
 @import "../../styles/colors";
 
 button {
-  background: #0085fc;
+  background: $blue-400;
 
-  border: 1px solid #0357a3;
+  border: 1px solid $blue-700;
   box-sizing: border-box;
   box-shadow: inset 0px 2px 0px rgba(202, 230, 255, 0.15);
   border-radius: 5px;

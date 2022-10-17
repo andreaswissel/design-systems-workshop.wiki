@@ -8,7 +8,7 @@ There's two nice examples in our component library already. Since we've worked o
 - [x] Generate a FormLayoutComponent
 
 ```sh
-ng g @ngx-storybook/schematics:c form-layout
+ng g @ngx-storybook/schematics:component form-layout
 ```
 
 We will use this component as a simple container for our `FormElementComponent`s.
@@ -46,7 +46,7 @@ const Template: Story<FormLayoutComponent> = (args) => ({
 +  template: `
 +  <app-form-layout>
 +    <app-form-element label="Username"></app-form-element>
-+    <app-form-element label="Password" type="password"></app-form-element>
++    <app-form-element label="Password" inputType="password"></app-form-element>
 +  </app-form-layout>
 +  `,
 });
@@ -72,10 +72,10 @@ However, there's a catch: The current type for this story function only allows f
 -  props: args,
 +  props: { args },
   template: `
-  {{ args.myControl }}
++  <legend>{{ args.myControl }}</legend>
   <app-form-layout>
     <app-form-element label="Username"></app-form-element>
-    <app-form-element label="Password" type="password"></app-form-element>
+    <app-form-element label="Password" inputType="password"></app-form-element>
   </app-form-layout>
   `,
 });
@@ -143,7 +143,7 @@ const Template: Story<FormLayoutComponent & FormLayoutProps> = (args) => ({
 -  <app-form-layout>
 +  <app-form-layout [columns]="args.columns">
     <app-form-element label="Username"></app-form-element>
-    <app-form-element label="Password" type="password"></app-form-element>
+    <app-form-element label="Password" inputType="password"></app-form-element>
   </app-form-layout>
   `,
 });
@@ -174,6 +174,8 @@ If everything went right, your story should now look like this:
 
 Remember: you can implement additional controls that don't belong directly to the story's component!
 
+- [x] Bonus level: Try to implement a form heading through a `<legend>` tag
+
 # Self check
 
 - [x] The FormLayoutComponent should show up with two projected inputs: Username, Password
@@ -188,13 +190,13 @@ Remember: you can implement additional controls that don't belong directly to th
 `src/app/form-layout/form-layout.stories.ts`
 
 ```ts
-import { moduleMetadata, Story } from "@storybook/angular";
-import { FormElementComponent } from "../form-element/form-element.component";
-import { FormElementModule } from "../form-element/form-element.module";
-import { InputType } from "../input/input.component";
-import { DefaultInput } from "../input/input.stories";
-import { FormLayoutComponent } from "./form-layout.component";
-import { FormLayoutModule } from "./form-layout.module";
+import { moduleMetadata, Story } from '@storybook/angular';
+import { FormElementComponent } from '../form-element/form-element.component';
+import { FormElementModule } from '../form-element/form-element.module';
+import { InputType } from '../input/input.component';
+import { DefaultInput } from '../input/input.stories';
+import { FormLayoutComponent } from './form-layout.component';
+import { FormLayoutModule } from './form-layout.module';
 
 type FormLayoutProps = {
   myControl: string;
@@ -205,20 +207,21 @@ type FormLayoutProps = {
 const Template: Story<FormLayoutComponent & FormLayoutProps> = (args) => ({
   props: { args },
   template: `
-  <h1>{{ args.myControl }}</h1>
-  <app-form-layout [columns]="args.columns">
+  <app-form-layout [columns]="args.columns" [heading]="args.heading">
     <app-form-element [label]="args.userInput.label"
                       [placeholder]="args.userInput.placeholder"
-                      [value]="args.userInput.value"></app-form-element>
+                      [value]="args.userInput.value"
+                      [inputType]="args.userInput.inputType"></app-form-element>
     <app-form-element [label]="args.passwordInput.label"
                       [placeholder]="args.passwordInput.placeholder"
-                      [value]="args.passwordInput.value"></app-form-element>
+                      [value]="args.passwordInput.value"
+                      [inputType]="args.passwordInput.inputType"></app-form-element>
   </app-form-layout>
   `,
 });
 
 export default {
-  title: "Components/FormLayout",
+  title: 'Components/FormLayout',
   component: FormLayoutComponent,
   decorators: [
     moduleMetadata({
@@ -230,20 +233,21 @@ export default {
 export const DefaultFormLayout = Template.bind({});
 
 DefaultFormLayout.args = {
-  myControl: "Hello World",
+  myControl: 'Hello World',
+  heading: 'Default Form Layout',
   userInput: {
     ...DefaultInput.args,
-    label: "User",
-    placeholder: "Username",
-    type: InputType.text,
-    value: "",
+    label: 'User',
+    placeholder: 'Username',
+    inputType: InputType.text,
+    value: '',
   },
   passwordInput: {
     ...DefaultInput.args,
-    label: "Password",
-    placeholder: "Password",
-    type: InputType.password,
-    value: "",
+    label: 'Password',
+    placeholder: 'Password',
+    inputType: InputType.password,
+    value: '',
   },
   columns: 2,
 };
@@ -283,15 +287,16 @@ export class FormLayoutModule {}
 `src/app/form-layout/form-layout.component.ts`
 
 ```ts
-import { Component, Input, OnInit } from "@angular/core";
+import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
-  selector: "app-form-layout",
-  templateUrl: "./form-layout.component.html",
-  styleUrls: ["./form-layout.component.scss"],
+  selector: 'app-form-layout',
+  templateUrl: './form-layout.component.html',
+  styleUrls: ['./form-layout.component.scss'],
 })
 export class FormLayoutComponent implements OnInit {
   @Input() columns = 1;
+  @Input() heading = 'Form Heading';
 
   constructor() {}
 
@@ -313,9 +318,10 @@ export class FormLayoutComponent implements OnInit {
 `src/app/form-layout/form-layout.component.html`
 
 ```html
+<legend>{{ heading }}</legend>
 <div
   class="grid-layout"
-  [ngStyle]="{ 'grid-template-columns': templateColumnsString }"
+  [style.grid-template-columns]="templateColumnsString"
 >
   <ng-content></ng-content>
 </div>

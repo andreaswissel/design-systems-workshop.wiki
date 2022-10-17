@@ -48,7 +48,7 @@ Another way of documenting things in Storybook is the [MDX format](https://story
 Storybook provides us with a few building blocks for MDX called [Doc Blocks](https://storybook.js.org/docs/angular/writing-docs/doc-blocks).
 With the Doc Blocks, we can render stories, components and even fully auto-generated tables containig inputs and outputs. We'll start things slowly with an easy example, though.
 
-- [x] Create `docs/` folder and add MDX file in `docs/MdxFormat.stories.mdx` with the contents listed below:
+- [x] Create `src/docs/` folder and add MDX file in `src/docs/MdxFormat.stories.mdx` with the contents listed below:
 
 ```diff
 import { Meta } from "@storybook/addon-docs/blocks";
@@ -143,6 +143,21 @@ See the <a href="https://storybook.js.org/docs/react/writing-docs/mdx" target="_
 +    }}
   </Story>
 </Canvas>
+
+```
+
+To make sure the component actually shows up without any import errors, we need to add the `ButtonComponent` to the it's modules exports:
+```diff 
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ButtonComponent } from './button.component';
+
+@NgModule({
+  declarations: [ButtonComponent],
+  imports: [CommonModule],
++  exports: [ButtonComponent],
+})
+export class ButtonModule {}
 
 ```
 
