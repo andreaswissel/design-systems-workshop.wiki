@@ -340,7 +340,7 @@ export class CardModule {}
   [placeholder]="placeholder"
   [value]="value"
   [attr.id]="id"
-+  #input
+  #input
 />
 ```
 
@@ -355,8 +355,7 @@ export class CardModule {}
 `src/app/input/input.component.ts`
 
 ```diff
--import { Component, Input, OnInit } from '@angular/core';
-+import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 
 export enum InputType {
   button = 'button',
@@ -374,15 +373,15 @@ export class InputComponent implements OnInit {
   @Input() value = '';
   @Input() id?: string;
 
-+  @ViewChild('input', { static: false }) input!: ElementRef<HTMLInputElement>;
+  @ViewChild('input', { static: false }) input!: ElementRef<HTMLInputElement>;
 
   constructor() {}
 
   ngOnInit(): void {}
 
-+  get text(): string {
-+    return this.input.nativeElement.value;
-+  }
+  get text(): string {
+    return this.input.nativeElement.value;
+  }
 }
 ```
 
