@@ -9,6 +9,10 @@ With everything you've learned so far, you'll now walk a few steps on your own. 
 
 This is the background layer of our `LoginComponent`. It should contain a heading element and a slot for content projection.
 
+- [x] Generate and implement a `LoginComponent`
+
+This component composes the components we've built before, to make up the login layout and dispatch the `login()` action, once the button is pressed.
+
 - [x] Use the `FormLayoutComponent` to display and layout the inputs in the `LoginComponent`
 
 We've done this once before - see the `FormLayoutComponent` stories for reference!
