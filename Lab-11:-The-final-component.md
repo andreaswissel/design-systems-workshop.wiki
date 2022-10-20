@@ -43,7 +43,7 @@ For that, we need to make a few adjustments to our `InputComponent` and `FormEle
 
 ```diff
 export class InputComponent implements OnInit {
-  @Input() type: InputType = InputType.text;
+  @Input() inputType: InputType = InputType.text;
   @Input() placeholder = 'Input Placeholder';
   @Input() value = '';
   @Input() id?: string;
