@@ -2,7 +2,8 @@ _Hint: if you got lost, you can always check out the corresponding branch for th
 
 ## Lab
 
-This is it! The final strech, the last mile, the finishing line! We will now implement the `LoginComponent` where all the hard work you've done in the last two days comes together!
+This is it! The final strech, the last mile, the finishing line! We will now implement the `LoginComponent` where all the hard work you've done in the last days comes together! 
+With everything you've learned so far, you'll now walk a few steps on your own. So some of these action items don't contain all steps. You can always look up the model solution at the end, though.
 
 - [x] Generate and implement a `CardComponent`
 
