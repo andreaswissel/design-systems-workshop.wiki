@@ -393,25 +393,6 @@ export class InputComponent implements OnInit {
 </details>
 
 <details>
-<summary>Input Component HTML</summary>
-<div>
-
-`src/app/input/input.component.html`
-
-```ts
-<input
-  [type]="inputType"
-  [placeholder]="placeholder"
-  [value]="value"
-  [attr.id]="id"
-  #input
-/>
-```
-
-</div>
-</details>
-
-<details>
 <summary>Login Component HTML</summary>
 <div>
 
