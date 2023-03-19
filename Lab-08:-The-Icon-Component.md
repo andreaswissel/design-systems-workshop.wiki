@@ -9,7 +9,7 @@ A new component joins our design system in this lab! To illustrate our points, w
 Execute the following command:
 
 ```sh
-ng add @fortawesome/angular-fontawesome@^0.10.0
+ng add @fortawesome/angular-fontawesome@^0.12.1
 ```
 
 and press <kbd>Space</kbd> to select all free icons to be installed. After that, press <kbd>Enter</kbd> to continue the installation.
