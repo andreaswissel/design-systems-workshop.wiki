@@ -16,10 +16,11 @@ ng add @cypress/schematic
 
 - [x] Answer the upcoming prompts with "Yes"
 
-You will be prompted by the CLI twice:
+You will be prompted by the CLI:
 
 1. Answer `The package @cypress/schematic@2.5.0 will be installed and executed. Would you like to proceed?` with `Yes`.
 2. Answer `Would you like the default ng e2e command to use Cypress?` with `Yes`.
+3. Answer `Would you like to add Cypress component testing?  This will add all files needed for Cypress component testing.` with `Yes`.
 
 This will add Cypress to the project and overwrite the default `ng e2e` command. This is only relevant in projects that use an Angular CLI version prior to version 13.
 
