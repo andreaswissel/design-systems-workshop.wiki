@@ -449,5 +449,7 @@ DefaultFormElement.args = {};
 </div>
 </details>
 
+_Hint: if you got lost, you can always check out the corresponding branch for the lab. If you want to start over, you can reset it by typing executing `git reset --hard origin/lab-9`_
+
 
 
