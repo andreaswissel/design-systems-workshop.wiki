@@ -222,4 +222,4 @@ export class ButtonComponent implements OnInit {
 </div>
 </details>
 
-_Hint: if you got lost, you can always check out the corresponding branch for the lab. If you want to start over, you can reset it by typing executing `git reset --hard origin/lab-3`_
+_Hint: if you got lost, you can always check out the corresponding branch for the lab. If you want to start over, you can reset it by typing executing `git reset --hard origin/lab-4`_
