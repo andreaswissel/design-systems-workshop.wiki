@@ -169,30 +169,6 @@ import './commands';
 </div>
 </details>
 
-<details>
-<summary>Cypress Config</summary>
-<div>
-
-```diff
-import { defineConfig } from 'cypress';
-
-export default defineConfig({
-  e2e: {
-    baseUrl: 'http://localhost:4200',
--    supportFile: true,
-  },
-
-  component: {
-    devServer: {
-      framework: 'angular',
-      bundler: 'webpack',
-    },
-    specPattern: '**/*.cy.ts',
-  },
-});
-```
-
-</div>
 
 <details>
 <summary>Commands file</summary>
