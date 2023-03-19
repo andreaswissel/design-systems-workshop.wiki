@@ -89,8 +89,9 @@ Then, we need to make the `IconModule` known to the stories file as well (we'll 
 
 ```diff
 import { IconComponent } from './icon.component';
-import { moduleMetadata, Story } from '@storybook/angular';
-import { IconModule } from './icon.module';
+-import { Story } from '@storybook/angular';
++import { moduleMetadata, Story } from '@storybook/angular';
++import { IconModule } from './icon.module';
 
 const Template: Story<IconComponent> = (args) => ({
   props: args,
