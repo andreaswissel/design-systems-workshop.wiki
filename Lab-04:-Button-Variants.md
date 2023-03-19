@@ -40,7 +40,7 @@ The only difference to building our very first button component lies in the comp
 
 Now here comes a nifty little trick! I've prepared some Design Tokens for you to work with. We'll get learn what they are in just a second. For now, let's just accept this little gift, and style our button variant according to the following specs:
 
-`Background: Gray 100 Border: Gray 200 Foreground: Text Color`
+`Background: Gray 100 Border: Gray 200 Foreground: Text Default`
 
 In your previously selected layer, you can already see some tokens iin the element explorer. Use the select boxes to change these values:
 
