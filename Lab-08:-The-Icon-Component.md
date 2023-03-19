@@ -265,7 +265,7 @@ import { IconName } from "@fortawesome/fontawesome-svg-core";
 })
 export class IconComponent implements OnInit {
   @Input() iconName: IconName = "fingerprint";
-  @Input() iconColor: "string" = 'blue';
+  @Input() iconColor: string = 'blue';
 
   constructor() {}
 
