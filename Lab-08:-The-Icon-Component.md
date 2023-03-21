@@ -12,7 +12,7 @@ Execute the following command:
 ng add @fortawesome/angular-fontawesome@^0.12.1
 ```
 
-and press <kbd>Space</kbd> to select all free icons to be installed. After that, press <kbd>Enter</kbd> to continue the installation.
+and press <kbd>Space</kbd> to select all FontAwesome 6 Free icons to be installed. After that, press <kbd>Enter</kbd> to continue the installation.
 
 - [x] Create the IconComponent
 
