@@ -109,11 +109,96 @@ In the Cypress control panel, run your new test. Your result should look like th
 
 [[lab-7-new-tests-passed.png]]
 
-- [x] Bonus level: Try to remove the magic strings from the spec file
+### Writing a component test
 
-- [x] Bonus level: Try to abstract the `visit` to a custom command
+Component tests make it very easy to test components in isolation and are a fast and efficient way to write integration tests for your components. So let's add one!
 
-[Cypress Custom Commands Documentation](https://docs.cypress.io/api/cypress-api/custom-commands)
+- [x] Add a file called `button.cy.ts` in your component folder
+
+We locate this file right next to the component, since it only relates to this component and, unlike e2e test, doesn't test or touch any other parts of our application.
+
+- [x] Write the component test
+
+```ts
+import { ButtonComponent } from './button.component';
+
+describe('The ButtonComponent', () => {
+  beforeEach(() => {
+    cy.mount(ButtonComponent);
+  });
+
+  it('checks that the button element exists and is visible', () => {
+    cy.get('button').should('exist');
+    cy.get('button').should('be.visible');
+  });
+
+
+  it('should check that the button is rendering correctly', () => {
+    cy.get('button').should('have.css', 'background-color', 'rgb(0, 133, 252)');
+    cy.get('button').should('have.css', 'border-color', 'rgb(3, 87, 163)');
+  });
+});
+```
+
+This test verifies that the button exists and has the correct colors. But we learned before that component tests are mainly used for testing the behavior of a component. So let's try to add a label to the button.
+
+- [x] Control the label property in the component test
+
+```ts
+import { ButtonComponent } from './button.component';
+
+describe('The ButtonComponent', () => {
+  beforeEach(() => {
+    cy.mount(ButtonComponent, {
++      componentProperties: {
++        label: 'Click Me',
++      }
+    });
+  });
+
+  it('checks that the button element exists and is visible', () => {
+    cy.get('button').should('exist');
+    cy.get('button').should('be.visible');
+  });
+
+  it('should check that the button is rendering correctly', () => {
+    cy.get('button').should('have.css', 'background-color', 'rgb(0, 133, 252)');
+    cy.get('button').should('have.css', 'border-color', 'rgb(3, 87, 163)');
+  });
+
++  it('should check that the button label is rendering correctly', () => {
++    cy.get('button').should('have.text', 'Click Me');
++  });
+});
+
+```
+
+Hint: You need to exclude `*.cy.ts` files from Storybook. You can do that by editing the `.storybook/tsconfig.json`-file:
+
+```diff
+{
+  "extends": "../tsconfig.app.json",
+  "compilerOptions": {
+    "types": [
+      "node"
+    ],
+    "allowSyntheticDefaultImports": true
+  },
+  "exclude": [
+    "../src/test.ts",
+    "../src/**/*.spec.ts",
++   "../src/**/*.cy.ts",
+    "../projects/**/*.spec.ts"
+  ],
+  "include": [
+    "../src/**/*",
+    "../projects/**/*"
+  ],
+  "files": [
+    "./typings.d.ts"
+  ]
+}
+```
 
 ## Self check
 
@@ -141,89 +226,38 @@ describe("The ButtonComponent", () => {
 </details>
 
 <details>
-<summary>Support file</summary>
+<summary>Button component test file</summary>
 <div>
 
-`cypress/support/e2e.ts`
+`src/button/button.cy.ts`
 
 ```ts
-// ***********************************************************
-// This example support/e2e.ts is processed and
-// loaded automatically before your test files.
-//
-// This is a great place to put global configuration and
-// behavior that modifies Cypress.
-//
-// You can change the location of this file or turn off
-// automatically serving support files with the
-// 'supportFile' configuration option.
-//
-// You can read more here:
-// https://on.cypress.io/configuration
-// ***********************************************************
+import { ButtonComponent } from './button.component';
 
-// When a command from ./commands is ready to use, import with `import './commands'` syntax
-import './commands';
-```
+describe('The ButtonComponent', () => {
+  beforeEach(() => {
+    cy.mount(ButtonComponent, {
+      componentProperties: {
+        label: 'Click Me',
+      }
+    });
+  });
 
-</div>
-</details>
+  it('checks that the button element exists and is visible', () => {
+    cy.get('button').should('exist');
+    cy.get('button').should('be.visible');
+  });
 
+  it('should check that the button is rendering correctly', () => {
+    cy.get('button').should('have.css', 'background-color', 'rgb(0, 133, 252)');
+    cy.get('button').should('have.css', 'border-color', 'rgb(3, 87, 163)');
+  });
 
-<details>
-<summary>Commands file</summary>
-<div>
+  it('should check that the button label is rendering correctly', () => {
+    cy.get('button').should('have.text', 'Click Me');
+  });
+});
 
-`cypress/support/commands.ts`
-
-```ts
-import { buildArgsParam } from "@storybook/router";
-
-/// <reference types="cypress" />
-declare global {
-  namespace Cypress {
-    interface Chainable {
-      visitComponentStory(
-        componentName: string,
-        storyName: string
-      ): Chainable<AUTWindow>;
-      visitComponentStoryWithArgs(
-        componentName: string,
-        storyName: string,
-        args: { [key: string]: any }
-      ): Chainable<AUTWindow>;
-    }
-  }
-}
-
-function visitComponentStory(componentName: string, storyName: string) {
-  const url = `localhost:6006/iframe.html?id=components-${componentName}--${storyName}`;
-
-  return cy.visit(url);
-}
-
-function visitComponentStoryWithArgs(
-  componentName: string,
-  storyName: string,
-  args?: { [key: string]: any }
-) {
-  const url = `localhost:6006/iframe.html?id=components-${componentName}--${storyName}`;
-
-  if (!args) {
-    return cy.visit(url);
-  } else {
-    const urlWithArgs = `${url}&args=${buildArgsParam({}, args)}`;
-    return cy.visit(urlWithArgs);
-  }
-}
-
-Cypress.Commands.add("visitComponentStory", visitComponentStory);
-Cypress.Commands.add(
-  "visitComponentStoryWithArgs",
-  visitComponentStoryWithArgs
-);
-
-export {};
 ```
 
 </div>
