@@ -50,7 +50,7 @@ In `src/app/button/button.component.scss` replace the usage of the hex code with
 @import '../../styles/colors';
 
 button {
-  background: #0085fc;
+  background: $blue-400;
 
   border: 1px solid #0357a3;
   box-sizing: border-box;
@@ -66,7 +66,7 @@ button {
   align-items: center;
   text-align: center;
 
-  color: #ffffff;
+  color: $white;
 
   padding: 11px 16px;
 
