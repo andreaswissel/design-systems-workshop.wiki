@@ -24,7 +24,7 @@ Try to figure out the component API on your own!
 `src/app/input/input.component.ts`
 
 ```ts
-  @Input() inputType: InputType = InputType.text;
+  @Input() inputType: InputType = InputType.text; // You can find the enum definition in the model solution
   @Input() placeholder: string | undefined;
   @Input() value: string | undefined;
   @Input() id?: string;
