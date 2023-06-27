@@ -85,35 +85,27 @@ This doesn't change anything in the UI yet, though. So let's build some CSS clas
 
 ```diff
 button {
-  background: #0085fc;
-
-  border: 1px solid #0357a3;
-  box-sizing: border-box;
-  box-shadow: inset 0px 2px 0px rgba(202, 230, 255, 0.15);
-  border-radius: 5px;
-
-  font-family: "SF Pro Display", Helvetica, Arial, sans-serif;
-  font-style: normal;
-  font-weight: 600;
-  font-size: 13px;
-  line-height: 16px;
-  display: flex;
-  align-items: center;
-  text-align: center;
-
-  color: #ffffff;
-
+  display: inline-flex;
   padding: 11px 16px;
+  align-items: flex-start;
+
+  border-radius: 5px;
+  border: 1px solid var(--blue-700, #0357a3);
+  background: var(--blue-400, #0085fc);
+
+  color: var(--white, #fff);
+  font-size: 13px;
+  font-family: "Inter", Helvetica, Arial, Helvetica, sans-serif;
 
 +  &.primary {
++    border: 1px solid var(--blue-700, #0357a3);
 +    background: #0085fc;
-+    border: 1px solid #0357a3;
 +  }
 
 +  &.secondary {
-+      background: #E4E8F3;
-+      border: 1px solid #CBD0E1;
-+	   color: #041c31;
++    border: 1px solid var(--gray-200, #cbd0e1);
++    background: var(--gray-100, #e4e8f3);
++    color: var(--text-default, #041c31);
 +  }
 }
 
@@ -144,35 +136,27 @@ Try to extract the button types to a separate TypeScript Type, to make it more a
 
 ```scss
 button {
-  background: #0085fc;
-
-  border: 1px solid #0357a3;
-  box-sizing: border-box;
-  box-shadow: inset 0px 2px 0px rgba(202, 230, 255, 0.15);
-  border-radius: 5px;
-
-  font-family: "SF Pro Display", Helvetica, Arial, sans-serif;
-  font-style: normal;
-  font-weight: 600;
-  font-size: 13px;
-  line-height: 16px;
-  display: flex;
-  align-items: center;
-  text-align: center;
-
-  color: #ffffff;
-
+  display: inline-flex;
   padding: 11px 16px;
+  align-items: flex-start;
+
+  border-radius: 5px;
+  border: 1px solid var(--blue-700, #0357a3);
+  background: var(--blue-400, #0085fc);
+
+  color: var(--white, #fff);
+  font-size: 13px;
+  font-family: "Inter", Helvetica, Arial, Helvetica, sans-serif;
 
   &.primary {
+    border: 1px solid var(--blue-700, #0357a3);
     background: #0085fc;
-    border: 1px solid #0357a3;
   }
 
   &.secondary {
-    background: #e4e8f3;
-    border: 1px solid #cbd0e1;
-    color: #041c31;
+    border: 1px solid var(--gray-200, #cbd0e1);
+    background: var(--gray-100, #e4e8f3);
+    color: var(--text-default, #041c31);
   }
 }
 ```
