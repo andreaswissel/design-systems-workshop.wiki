@@ -8,7 +8,7 @@ Next, we are adding Storybook to our Angular project. Storybook automatically de
 - [x] Make sure you are in the project folder. Then run:
 
 ```sh
-npx @storybook/cli init
+npx @storybook/cli@7.0.24 init
 ng add @ngx-storybook/schematics
 ```
 
