@@ -91,7 +91,8 @@ button {
 
   border-radius: 5px;
   border: 1px solid var(--blue-700, #0357a3);
-  background: var(--blue-400, #0085fc);
+  background: #0085fc;
+  box-shadow: 0px 2px 0px 0px rgba(255, 255, 255, 0.15) inset;
 
   color: var(--white, #fff);
   font-size: 13px;
@@ -142,7 +143,8 @@ button {
 
   border-radius: 5px;
   border: 1px solid var(--blue-700, #0357a3);
-  background: var(--blue-400, #0085fc);
+  background: #0085fc;
+  box-shadow: 0px 2px 0px 0px rgba(255, 255, 255, 0.15) inset;
 
   color: var(--white, #fff);
   font-size: 13px;
@@ -150,7 +152,7 @@ button {
 
   &.primary {
     border: 1px solid var(--blue-700, #0357a3);
-    background: #0085fc;
+    background: var(--blue-400, #0085fc);
   }
 
   &.secondary {
