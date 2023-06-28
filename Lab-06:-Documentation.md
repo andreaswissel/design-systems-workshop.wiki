@@ -221,6 +221,33 @@ See the <a href="https://storybook.js.org/docs/react/writing-docs/mdx" target="_
 </details>
 
 <details>
+<summary>Stories file</summary>
+<div>
+`src/app/button/button.stories.ts`
+
+```ts
+import { ButtonComponent } from './button.component';
+import { Story } from '@storybook/angular';
+
+const Template: Story<ButtonComponent> = (args) => ({
+  props: args,
+});
+
+export default {
+  title: 'Components/Button',
+  component: ButtonComponent,
+  tags: ['autodocs'],
+};
+
+export const DefaultButton = Template.bind({});
+
+DefaultButton.args = {};
+
+```
+</div>
+</details>
+
+<details>
 <summary>Component file</summary>
 <div>
 
