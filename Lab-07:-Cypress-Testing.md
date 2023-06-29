@@ -35,7 +35,7 @@ In the control panel, you can see a first integration test which was generated b
 
 - [x] Run your first integration test
 
-Click on `Run 1 integration spec` to execute the spec. Cypress will then open up your chosen browser and run the test.
+Click on `cypress/e2e/spec.cy.ts` to execute the spec. Cypress will then open up your chosen browser and run the test.
 This test will fail, but this is intended. Since our page does not contain the sentence specified in the test, it will throw an error.
 
 - [x] Fix the test
