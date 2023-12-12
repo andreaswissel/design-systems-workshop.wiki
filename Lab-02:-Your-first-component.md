@@ -112,4 +112,41 @@ export default meta;
 - [x] In Storybook, the button component should display the label `Button Label`
 - [x] In Storybook, the label input should be accessible via the controls panel
 
+# Model solutions
+
+`button.component.ts`
+```ts
+import { Component, Input } from '@angular/core';
+
+@Component({
+  selector: 'app-button',
+  templateUrl: './button.component.html',
+  styleUrls: ['./button.component.scss'],
+  standalone: true,
+})
+export class ButtonComponent {
+  @Input() public label: string = 'Button Label';
+}
+
+```
+`button.stories.ts`
+
+```ts
+import type { Meta, StoryObj } from '@storybook/angular';
+
+import { ButtonComponent } from './button.component';
+
+const meta: Meta<ButtonComponent> = {
+  title: 'Components/Button',
+  component: ButtonComponent,
+  tags: ['autodocs'],
+};
+
+export const Default: StoryObj<ButtonComponent> = {
+  args: {},
+};
+
+export default meta;
+
+```
 _Hint: if you got lost, you can always check out the corresponding branch for the lab. need the solution, you can reset it by typing executing `git reset --hard origin/lab-3`_
