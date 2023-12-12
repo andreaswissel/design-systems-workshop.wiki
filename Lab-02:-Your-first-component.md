@@ -52,7 +52,7 @@ The folder is located in `src/`. Restart storybook after deleting this folder.
 - [x] Next, go to your console and run:
 
 ```sh
-ng g @ngx-storybook/schematics:component button
+ng g component button
 ```
 
 This command creates a new Angular module, component and stories file for the `button` component. Hint: `ng g` is a shorthand for `ng generate`.
@@ -85,6 +85,24 @@ Next, change the template of the component (`src/app/button/button.component.htm
 + <button>{{ label }}</button>
 ```
 
+Finally, add the story file in `button.stories.ts`:
+```ts
+import type { Meta, StoryObj } from '@storybook/angular';
+
+import { ButtonComponent } from './button.component';
+
+const meta: Meta<ButtonComponent> = {
+  title: 'Components/Button',
+  component: ButtonComponent,
+};
+
+export const Default: StoryObj<ButtonComponent> = {
+  args: {},
+};
+
+export default meta;
+```
+
 [[lab-2-solution.png]]
 
 # Self-check
@@ -94,4 +112,4 @@ Next, change the template of the component (`src/app/button/button.component.htm
 - [x] In Storybook, the button component should display the label `Button Label`
 - [x] In Storybook, the label input should be accessible via the controls panel
 
-_Hint: if you got lost, you can always check out the corresponding branch for the lab. need the solution, you can reset it by typing executing `git reset --hard origin/lab-2`_
+_Hint: if you got lost, you can always check out the corresponding branch for the lab. need the solution, you can reset it by typing executing `git reset --hard origin/lab-3`_
