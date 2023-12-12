@@ -8,9 +8,10 @@ Next, we are adding Storybook to our Angular project. Storybook automatically de
 - [x] Make sure you are in the project folder. Then run:
 
 ```sh
-npx @storybook/cli@7.0.24 init
-ng add @ngx-storybook/schematics
+npx @storybook/cli@7.6.4 init
 ```
+
+- [ ] Confirm the use of Compodoc
 
 # Self-check
 
