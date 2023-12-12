@@ -21,7 +21,11 @@ export type ButtonType = 'primary' | 'secondary';
 +/**
 + * This is the button component. It can be used to build clicky things!
 + *
-+ * See [Figma reference](https://www.figma.com/file/X1JRLUCEp6JnoeKAxRPNeF/Angular-Architects-Design-Systems?node-id=1%3A3) for specifications.
++ * [Figma reference](https://www.figma.com/file/X1JRLUCEp6JnoeKAxRPNeF/Angular-Architects-Design-Systems?node-id=1%3A3)
++ *  |
++ * [Implementation](https://github.com/andreaswissel/design-systems-workshop-latest/blob/lab-6/src/app/button/button.component.ts)
++ *  |
++ * [Specification](https://github.com/andreaswissel/design-systems-workshop/wiki/Lab-06:-Documentation)
 + */
 @Component({
   selector: 'app-button',
@@ -48,19 +52,21 @@ Another way of documenting things in Storybook is the [MDX format](https://story
 Storybook provides us with a few building blocks for MDX called [Doc Blocks](https://storybook.js.org/docs/angular/writing-docs/doc-blocks).
 With the Doc Blocks, we can render stories, components and even fully auto-generated tables containig inputs and outputs. We'll start things slowly with an easy example, though.
 
-- [x] Create `src/docs/` folder and add MDX file in `src/docs/MdxFormat.stories.mdx` with the contents listed below:
+- [x] Create `src/docs/` folder and add MDX file in `src/button/button.mdx` with the contents listed below:
 
 ```diff
-import { Meta } from "@storybook/addon-docs/blocks";
+import { Meta } from "@storybook/blocks";
+import * as ButtonStories from "./button.stories";
 
-<Meta
-  title="Docs/MDX Format"
-/>
+# Button Component
 
-# This is the MDX format
+[Source code](https://github.com/andreaswissel/cypress-storybook-testing-talk/tree/main/projects/lego/src/components/Button)
+&nbsp;|&nbsp;
+[Figma reference](https://github.com/andreaswissel/cypress-storybook-testing-talk/tree/main/src/components/Button)
+&nbsp;|&nbsp;
+[Usage guidelines](#usage-guidelines)
 
-We can use it to write documentation in the markdown format, with a few nifty extras!
-See the <a href="https://storybook.js.org/docs/react/writing-docs/mdx" target="_blank">official Storybook documentation</a> for everything that's possible.
+<Meta of={ButtonStories} name="Overview" />
 ```
 
 Once you've added the MDX file, it should show right up in Storybook:
@@ -78,95 +84,34 @@ Additionally to the `Meta` block, we'll make use of `Canvas` and `Story`. We kno
 
 ```diff
 -import { Meta } from "@storybook/addon-docs/blocks";
-+import { Meta, Canvas, Story } from "@storybook/addon-docs/blocks";
++import { Meta, Story, Canvas, ArgsTable } from "@storybook/blocks";
+import * as ButtonStories from "./button.stories";
 
-<Meta
-  title="Docs/MDX Format"
-/>
+# Button Component
 
-# This is the MDX format
+[Source code](https://github.com/andreaswissel/cypress-storybook-testing-talk/tree/main/projects/lego/src/components/Button)
+&nbsp;|&nbsp;
+[Figma reference](https://github.com/andreaswissel/cypress-storybook-testing-talk/tree/main/src/components/Button)
+&nbsp;|&nbsp;
+[Usage guidelines](#usage-guidelines)
 
-We can use it to write documentation in the markdown format, with a few nifty extras!
-See the <a href="https://storybook.js.org/docs/react/writing-docs/mdx" target="_blank">official Storybook documentation</a> for everything that's possible.
+<Meta of={ButtonStories} name="Overview" />
 
 +<Canvas>
-+  <Story name="Showcasing components in MDX" height="80px">
-+  </Story>
++  <Story of={ButtonStories.Default} />
 +</Canvas>
 ```
 
-Your Storybook should now look like this:
-
-[[lab-6-doc-blocks.png]]
-
 As you can see, this will bring to live the same setup we've seen before, but right inside our MDX documentation. How cool is that?
 
-But we're still missing an important piece: The ButtonComponent!
-<br>
-
-- [x] Wire up the ButtonComponent
-
-Now we're digging deep. When writing our first story, we saw that Storybook handles quite a few things automatically behind the scenes. While this is possible with Doc Blocks as well (you can specify a component and the `<Story>` block will do the rest), we will stroll down a different path here.
-
-Instead of letting Storybook do all the magic, we will wire the component up on our own. We will learn why this knowledge comes in handy in the content projection lab. For now, let's just change our MDX file to look like this:
-
-```diff
-import { Meta, Canvas, Story } from "@storybook/addon-docs/blocks";
-+import { moduleMetadata } from "@storybook/angular";
-+import { ButtonModule } from "../app/button/button.module.ts";
-
-<Meta
-  title="Docs/MDX Format"
-+  decorators={[
-+    moduleMetadata({
-+      imports: [ButtonModule],
-+    }),
-+  ]}
-+  parameters={{
-+    viewMode: "docs",
-+    previewTabs: {
-+      canvas: { hidden: true },
-+    },
-+  }}
-/>
-
-# This is the MDX format
-
-We can use it to write documentation in the markdown format, with a few nifty extras!
-See the <a href="https://storybook.js.org/docs/react/writing-docs/mdx" target="_blank">official Storybook documentation</a> for everything that's possible.
-
-<Canvas>
-  <Story name="Showcasing components in MDX" height="80px">
-+    {{
-+      template: `
-+<app-button [label]="'Fully functional button!'"></app-button>`,
-+    }}
-  </Story>
-</Canvas>
-
-```
-
-To make sure the component actually shows up without any import errors, we need to add the `ButtonComponent` to the it's modules exports:
-```diff 
-import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { ButtonComponent } from './button.component';
-
-@NgModule({
-  declarations: [ButtonComponent],
-  imports: [CommonModule],
-+  exports: [ButtonComponent],
-})
-export class ButtonModule {}
-
-```
-
-Alright - quite a lot to learn here! Let's unravel this, shall we?
-Since Storybook spins up a separate Angular app for all components it renders, we need to make sure this app knows about our component and/or module as well. Usually, this is handled by Storybook. But since we now set up the canvas on our own, we need to use the `moduleMetadata` decorator, to hand over some information. In particular, this means extending the `imports` part of the `NgModule` that Storybook is creating for us.
-The second thing to learn here is the `parameters` attribute of the `Meta` block. With this attribute, we can configure what's happening on the screen, when Storybook is rendering this story. Since this story is only about the documentation part and we assemble the `Canvas` manually, we can safely assume that we can get rid of the `Canvas` tab at the top.
-Last but not least, we assemble the actual story. Here we specify a template, to which we pass our component and set a label through an input binding. This is no different to the code we usually write in our Angular component template files.
-
 If everything went right, your docs story should now look like this:
+
+[[lab-6-mdx-file.png]]
+
+- [x] Lastly, write some prose
+
+Try to get a bit creative here! How would you document the component? 
+This is how I did it:
 
 [[lab-6-solution.png]]
 
@@ -183,38 +128,42 @@ If everything went right, your docs story should now look like this:
 `src/docs/MdxFormat.stories.mdx`
 
 ```md
-import { Meta, Canvas, Story } from "@storybook/addon-docs/blocks";
-import { moduleMetadata } from "@storybook/angular";
-import { ButtonModule } from "../app/button/button.module.ts";
+import { Meta, Story, Canvas, ArgsTable } from "@storybook/blocks";
+import * as ButtonStories from "./button.stories";
 
-<Meta
-  title="Docs/MDX Format"
-  decorators={[
-    moduleMetadata({
-      imports: [ButtonModule],
-    }),
-  ]}
-  parameters={{
-    viewMode: "docs",
-    previewTabs: {
-      canvas: { hidden: true },
-    },
-  }}
-/>
+# Button Component
 
-# This is the MDX format
+[Source code](https://github.com/andreaswissel/cypress-storybook-testing-talk/tree/main/projects/lego/src/components/Button)
+&nbsp;|&nbsp;
+[Figma reference](https://github.com/andreaswissel/cypress-storybook-testing-talk/tree/main/src/components/Button)
+&nbsp;|&nbsp;
+[Usage guidelines](#usage-guidelines)
 
-We can use it to write documentation in the markdown format, with a few nifty extras!
-See the <a href="https://storybook.js.org/docs/react/writing-docs/mdx" target="_blank">official Storybook documentation</a> for everything that's possible.
+<Meta of={ButtonStories} name="Overview" />
 
 <Canvas>
-  <Story name="Showcasing components in MDX" height="80px">
-    {{
-      template: `
-<app-button [label]="'Fully functional button!'"></app-button>`,
-    }}
-  </Story>
+  <Story of={ButtonStories.Default} />
 </Canvas>
+
+## Getting started
+
+You can implement the Button component by importing the `ButtonComponent` into your NgModule / Standalone Component.
+
+```ts
+import { ButtonComponent } from "@library/button";
+```
+
+The button has to one required attribute: `label`. The `label` specifies the button label text as a string.
+You can also optionally configure a type of button by specifying a `type` attribute on the button.
+
+## Usage guidelines
+
+Avoid using the button as a link and vice-versa. It is a good idea to provide semantic labels, that give the user an idea of the action behind the button. Try to be more specific than `New` or `Save`,
+e.g. try using `Create new item` or `Update item`.
+
+## Component API
+
+<ArgsTable />
 ```
 
 </div>
@@ -226,23 +175,21 @@ See the <a href="https://storybook.js.org/docs/react/writing-docs/mdx" target="_
 `src/app/button/button.stories.ts`
 
 ```ts
+import type { Meta, StoryObj } from '@storybook/angular';
+
 import { ButtonComponent } from './button.component';
-import { Story } from '@storybook/angular';
 
-const Template: Story<ButtonComponent> = (args) => ({
-  props: args,
-});
-
-export default {
+const meta: Meta<ButtonComponent> = {
   title: 'Components/Button',
   component: ButtonComponent,
   tags: ['autodocs'],
 };
 
-export const DefaultButton = Template.bind({});
+export const Default: StoryObj<ButtonComponent> = {
+  args: {},
+};
 
-DefaultButton.args = {};
-
+export default meta;
 ```
 </div>
 </details>
@@ -254,27 +201,29 @@ DefaultButton.args = {};
 `src/app/button/button.component.ts`
 
 ```ts
-import { Component, Input, OnInit } from "@angular/core";
+import { Component, Input } from '@angular/core';
 
-export type ButtonType = "primary" | "secondary";
+type ButtonType = 'primary' | 'secondary';
 
 /**
  * This is the button component. It can be used to build clicky things!
  *
- * See [Figma reference](https://www.figma.com/file/X1JRLUCEp6JnoeKAxRPNeF/Angular-Architects-Design-Systems?node-id=1%3A3) for specifications.
+ * [Figma reference](https://www.figma.com/file/X1JRLUCEp6JnoeKAxRPNeF/Angular-Architects-Design-Systems?node-id=1%3A3)
+ *  |
+ * [Implementation](https://github.com/andreaswissel/design-systems-workshop-latest/blob/lab-6/src/app/button/button.component.ts)
+ *  |
+ * [Specification](https://github.com/andreaswissel/design-systems-workshop/wiki/Lab-06:-Documentation)
  */
 @Component({
-  selector: "app-button",
-  templateUrl: "./button.component.html",
-  styleUrls: ["./button.component.scss"],
+  selector: 'app-button',
+  standalone: true,
+  imports: [],
+  templateUrl: './button.component.html',
+  styleUrl: './button.component.scss',
 })
-export class ButtonComponent implements OnInit {
-  @Input() public label: string = "Button Label";
-  @Input() public type: ButtonType = "primary";
-
-  constructor() {}
-
-  ngOnInit(): void {}
+export class ButtonComponent {
+  @Input() public label: string = 'Button Label';
+  @Input() public type: ButtonType = 'primary';
 }
 ```
 

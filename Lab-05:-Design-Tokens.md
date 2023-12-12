@@ -82,10 +82,11 @@ button {
     color: #041c31;
   }
 }
-
 ```
 
 _Hint: Depending on the SCSS settings in your project it might not be necessary to include the imports for variables explicitly. However, this is a very good practice and makes refactoring easier._
+
+[[lab-5-solution.png]]
 
 Great! We have now implemented our very first design token in our design system!
 
@@ -137,7 +138,7 @@ button {
   &.secondary {
     background: $gray-100;
     border: 1px solid $gray-200;
-    color: $text-color;
+    color: $text-default;
   }
 }
 ```
@@ -165,7 +166,7 @@ $red-700: #8f1302;
 
 // Color Aliases
 
-$text-color: $gray-700;
+$text-default: $gray-700;
 $text-hover: $blue-400;
 ```
 

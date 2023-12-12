@@ -206,7 +206,7 @@ Hint: You need to exclude `*.cy.ts` files from Storybook. You can do that by edi
 - [x] Your integration test for the ButtonComponent should correctly assert that the button is visible
 
 <details>
-<summary>Button spec file</summary>
+<summary>Button E2E test file</summary>
 <div>
 
 `cypress/e2e/button.cy.ts`

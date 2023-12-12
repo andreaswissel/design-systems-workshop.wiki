@@ -3,13 +3,15 @@ _Hint: if you got lost, you can always check out the corresponding branch for th
 ## Lab
 
 In the last lab, the first composite component has crept into our design system - without us even noticing it! The ButtonIcon variant has united the IconComponent with the ButtonComponent to form a new button spice.
-Now that we've already learned how to include external modules with the `moduleMetadata` decorator, we can set us up another composite component.
+
+In this lab, we will set us up another composite component. Thanks to the magic of standalone components, we don't even need to handle any dependencies in Storybook.
+
 But first, let's start on the atomic level, with the `InputComponent`
 
 - [x] Generate the InputComponent
 
 ```sh
-ng g @ngx-storybook/schematics:component input
+ng g c --standalone input
 ```
 
 - [x] Implement the input component according to the specification in the Figma reference library
@@ -44,7 +46,7 @@ Next, we want to generate a component that wraps the input and adds a label to i
 _Hint: This can be checked at compile time by implementing an interface!_
 
 ```sh
-ng g @ngx-storybook/schematics:component form-element
+ng g c --standalone form-element
 ```
 
 - [x] Implement hover and focus state
@@ -81,7 +83,7 @@ Taking a first step towards accessible components is easy with the FormElementCo
 In modern browsers, we can use `crypto.randomUUID()` to generate a UUID:
 
 ```diff
-export class FormElementComponent implements OnInit, InputApi {
+export class FormElementComponent implements InputApi {
 +  uuid: string;
 
   @Input() inputType: InputType = InputType.text;
@@ -92,8 +94,6 @@ export class FormElementComponent implements OnInit, InputApi {
   constructor() {
 +    this.uuid = crypto.randomUUID();
   }
-
-  ngOnInit(): void {}
 }
 ```
 
@@ -107,12 +107,12 @@ Generally speaking, Storybook does a pretty good job of guessing the right contr
 This can be achieved by using the `argTypes` property on the story:
 
 ```ts
-export const DefaultInput = Template.bind({});
-
-DefaultInput.args = {};
-DefaultInput.argTypes = {
-  placeholder: { control: "text" },
-  value: { control: "text" },
+export const Default: StoryObj<InputComponent> = {
+  args: {},
+  argTypes: {
+    placeholder: { control: 'text' },
+    value: { control: 'text' },
+  },
 };
 ```
 
@@ -173,7 +173,7 @@ input {
   border: 1px solid $gray-200;
   box-sizing: border-box;
   border-radius: 10px;
-  color: $text-color;
+  color: $text-default;
   padding: 12px;
 
   &:hover {
@@ -199,7 +199,7 @@ input {
 `src/app/input/input.component.ts`
 
 ```ts
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 export enum InputType {
   button = 'button',
@@ -234,41 +234,17 @@ export interface InputApi {
 
 @Component({
   selector: 'app-input',
+  standalone: true,
+  imports: [],
   templateUrl: './input.component.html',
-  styleUrls: ['./input.component.scss'],
+  styleUrl: './input.component.scss',
 })
-export class InputComponent implements OnInit {
+export class InputComponent {
   @Input() inputType: InputType = InputType.text;
-  @Input() placeholder = 'Input Placeholder';
-  @Input() value = '';
+  @Input() placeholder: string | undefined;
+  @Input() value: string | undefined;
   @Input() id?: string;
-
-  constructor() {}
-
-  ngOnInit(): void {}
 }
-```
-
-</div>
-</details>
-
-<details>
-<summary>Input module file</summary>
-<div>
-
-`src/app/input/input.module.ts`
-
-```ts
-import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { InputComponent } from './input.component';
-
-@NgModule({
-  declarations: [InputComponent],
-  imports: [CommonModule],
-  exports: [InputComponent],
-})
-export class InputModule {}
 ```
 
 </div>
@@ -281,25 +257,29 @@ export class InputModule {}
 `src/app/input/input.stories.ts`
 
 ```ts
-import { InputComponent } from './input.component';
-import { Story } from '@storybook/angular';
+import { InputComponent, InputType } from './input.component';
+import { Meta, StoryObj } from '@storybook/angular';
 
-const Template: Story<InputComponent> = (args) => ({
-  props: args,
-});
-
-export default {
+const meta: Meta<InputComponent> = {
   title: 'Components/Input',
   component: InputComponent,
+  tags: ['autodocs'],
 };
 
-export const DefaultInput = Template.bind({});
-
-DefaultInput.args = {};
-DefaultInput.argTypes = {
-  placeholder: { control: 'text' },
-  value: { control: 'text' },
+export const Default: StoryObj<InputComponent> = {
+  args: {
+    inputType: InputType.text,
+    placeholder: 'This is a placeholder',
+    value: '',
+    id: 'uuid',
+  },
+  argTypes: {
+    placeholder: { control: 'text' },
+    value: { control: 'text' },
+  },
 };
+
+export default meta;
 ```
 
 </div>
@@ -366,15 +346,17 @@ DefaultInput.argTypes = {
 `src/app/form-element/form-element.component.ts`
 
 ```ts
-import { Component, Input, OnInit } from '@angular/core';
-import { InputApi, InputType } from '../input/input.component';
+import { Component, Input } from '@angular/core';
+import { InputApi, InputComponent, InputType } from '../input/input.component';
 
 @Component({
   selector: 'app-form-element',
+  standalone: true,
+  imports: [InputComponent],
   templateUrl: './form-element.component.html',
-  styleUrls: ['./form-element.component.scss'],
+  styleUrl: './form-element.component.scss',
 })
-export class FormElementComponent implements OnInit, InputApi {
+export class FormElementComponent implements InputApi {
   uuid: string;
 
   @Input() inputType: InputType = InputType.text;
@@ -385,32 +367,7 @@ export class FormElementComponent implements OnInit, InputApi {
   constructor() {
     this.uuid = crypto.randomUUID();
   }
-
-  ngOnInit(): void {}
 }
-```
-
-</div>
-</details>
-
-<details>
-<summary>FormElement module file</summary>
-<div>
-
-`src/app/form-element/form-element.module.ts`
-
-```ts
-import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormElementComponent } from './form-element.component';
-import { InputModule } from '../input/input.module';
-
-@NgModule({
-  declarations: [FormElementComponent],
-  imports: [CommonModule, InputModule],
-  exports: [FormElementComponent],
-})
-export class FormElementModule {}
 ```
 
 </div>
@@ -423,27 +380,24 @@ export class FormElementModule {}
 `src/app/form-element/form-element.stories.ts`
 
 ```ts
+import { Meta, StoryObj } from '@storybook/angular';
 import { FormElementComponent } from './form-element.component';
-import { moduleMetadata, Story } from '@storybook/angular';
-import { FormElementModule } from './form-element.module';
+import * as InputStories from '../input/input.stories';
 
-const Template: Story<FormElementComponent> = (args) => ({
-  props: args,
-});
-
-export default {
+const meta: Meta<FormElementComponent> = {
   title: 'Components/FormElement',
   component: FormElementComponent,
-  decorators: [
-    moduleMetadata({
-      imports: [FormElementModule],
-    }),
-  ],
+  tags: ['autodocs'],
 };
 
-export const DefaultFormElement = Template.bind({});
+export const Default: StoryObj<FormElementComponent> = {
+  args: {
+    ...InputStories.Default.args,
+    label: 'Form Element Label',
+  },
+};
 
-DefaultFormElement.args = {};
+export default meta;
 ```
 
 </div>

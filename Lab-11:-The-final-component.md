@@ -7,7 +7,7 @@ With everything you've learned so far, you'll now walk a few steps on your own. 
 
 - [x] Generate and implement a `CardComponent`
 
-This is the background layer of our `LoginComponent`. It should contain a heading element and a slot for content projection.
+This is the background layer of our `LoginComponent`. It should contain the slot for projecting the `FormLayout` and `FormElement` components.
 
 - [x] Generate and implement a `LoginComponent`
 
@@ -21,7 +21,7 @@ We've done this once before - see the `FormLayoutComponent` stories for referenc
 
 - [x] Access the `InputComponent`s value
 
-This would be done through `ControlValueAccessor` in a real project. For simplicity's sake, we're just passing around the native `input`'s value.
+This would be done through `ControlValueAccessor` or with template-driven forms in a real project. For simplicity's sake, we're just passing around the native `input`'s value.
 
 For that, we need to make a few adjustments to our `InputComponent` and `FormElementComponent`:
 
@@ -164,48 +164,45 @@ Then, we want to make sure that this service is being used in the stories.
 `src/app/login/login.stories.ts`
 
 ```diff
+import { Meta, moduleMetadata } from '@storybook/angular';
 import { LoginComponent } from './login.component';
-import { moduleMetadata, Story } from '@storybook/angular';
-import { LoginModule } from './login.module';
-+import { LoginService } from './login.service';
-+import { MockLoginService } from './mocks/mock-login.service';
+import { LoginService } from './login.service';
+import { MockLoginService } from './mocks/mock-login.service';
 
-const Template: Story<LoginComponent> = (args) => ({
-  props: args,
-});
-
-export default {
+const meta: Meta<LoginComponent> = {
   title: 'Components/Login',
   component: LoginComponent,
+  tags: ['autodocs'],
   decorators: [
     moduleMetadata({
-      imports: [LoginModule],
 +      providers: [
 +        {
 +          provide: LoginService,
 +          useClass: MockLoginService,
 +        },
-      ],
++      ],
     }),
   ],
 };
 
-export const DefaultLogin = Template.bind({});
+export const Default = {
+  args: {},
+};
 
-DefaultLogin.args = {};
+export default meta;
 ```
 
 [[lab-11-mock-service.png]]
 
 - [x] Bonus level: Polishing
 
-There's a few not-so-pretty spots left in the `LoginComponent`. For example, the input currently shows up with the value `undefined` because we're never checking for this case. Also, the layouting on the `InputComponent` isn't perfect yet.
+There's some CSS level fixes that need to be done to make the login form look perfect.
 Can you spot and fix the issues? Try it yourself!
 
-- [x] Bonus level: Implement `ControlValueAccessor`
+- [x] Bonus level: Use Actions to display results
 
-Just passing the input's value around is fine for testing purposes, but it won't stand the test of time in a real world application. What we really want here is Angular's `ControlValueAccessor`. Try and implement it on your own!
-See [the ControlValueAccessor docs](https://angular.io/api/forms/ControlValueAccessor) for reference.
+Storybook has a cool addon to display results of UI interactions called [actions](https://storybook.js.org/docs/essentials/actions)
+Try to log the result of the login action in the action panel!
 
 
 
@@ -216,7 +213,6 @@ See [the ControlValueAccessor docs](https://angular.io/api/forms/ControlValueAcc
 `src/app/card/card.component.html`
 
 ```html
-<h1>{{ title }}</h1>
 <ng-content></ng-content>
 ```
 
@@ -230,27 +226,20 @@ See [the ControlValueAccessor docs](https://angular.io/api/forms/ControlValueAcc
 `src/app/card/card.component.scss`
 
 ```scss
-@import "../../styles/colors";
-@import "../../styles/effects";
-@import "../../styles/typo";
-
 :host {
-  background-color: $white;
-  border: 1px solid $gray-100;
-
-  min-width: 300px;
+  display: inline-flex;
 
   border-radius: 10px;
-  display: inline-flex;
+  border: 1px solid #e4e8f3;
+  background: var(--alias-white, #fff);
+  box-shadow: 0px 10px 20px 0px rgba(0, 0, 0, 0.1);
+
+  min-width: 400px;
   flex-direction: column;
   padding: 24px;
-
-  @include elevated-shadow();
-}
-
-h1 {
-  margin-top: 8px;
-  @include heading-typo();
+  align-items: flex-start;
+  gap: 10px;
+  flex-shrink: 0;
 }
 ```
 
@@ -264,19 +253,16 @@ h1 {
 `src/app/card/card.component.ts`
 
 ```ts
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-card',
   templateUrl: './card.component.html',
+  standalone: true,
+  imports: [],
   styleUrls: ['./card.component.scss'],
 })
-export class CardComponent implements OnInit {
-  @Input() title?: string;
-
-  constructor() {}
-
-  ngOnInit(): void {}
+export class CardComponent {
 }
 ```
 
@@ -290,43 +276,20 @@ export class CardComponent implements OnInit {
 `src/app/card/card.stories.ts`
 
 ```ts
+import { Meta } from '@storybook/angular';
 import { CardComponent } from './card.component';
-import { Story } from '@storybook/angular';
 
-const Template: Story<CardComponent> = (args) => ({
-  props: args,
-});
-
-export default {
+const meta: Meta<CardComponent> = {
   title: 'Components/Card',
   component: CardComponent,
+  tags: ['autodocs'],
 };
 
-export const DefaultCard = Template.bind({});
+export const Default = {
+  args: {},
+};
 
-DefaultCard.args = {};
-```
-
-</div>
-</details>
-
-<details>
-<summary>Card Component Module</summary>
-<div>
-
-`src/app/card/card.module.ts`
-
-```ts
-import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { CardComponent } from './card.component';
-
-@NgModule({
-  declarations: [CardComponent],
-  imports: [CommonModule],
-  exports: [CardComponent],
-})
-export class CardModule {}
+export default meta;
 ```
 
 </div>
@@ -359,7 +322,7 @@ export class CardModule {}
 `src/app/input/input.component.ts`
 
 ```diff
-import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, Input, ViewChild } from '@angular/core';
 
 export enum InputType {
   button = 'button',
@@ -367,21 +330,45 @@ export enum InputType {
   color = 'color',
   date = 'date',
   datetimelocal = 'datetime-local',
-...
-```
+  email = 'email',
+  file = 'file',
+  hidden = 'hidden',
+  image = 'image',
+  month = 'month',
+  number = 'number',
+  password = 'password',
+  radio = 'radio',
+  range = 'range',
+  reset = 'reset',
+  search = 'search',
+  submit = 'submit',
+  tel = 'tel',
+  text = 'text',
+  time = 'time',
+  url = 'url',
+  week = 'week',
+}
 
-```diff
-export class InputComponent implements OnInit {
+export interface InputApi {
+  inputType: InputType;
+  placeholder?: string;
+  value?: string;
+}
+
+@Component({
+  selector: 'app-input',
+  standalone: true,
+  imports: [],
+  templateUrl: './input.component.html',
+  styleUrl: './input.component.scss',
+})
+export class InputComponent {
   @Input() inputType: InputType = InputType.text;
-  @Input() placeholder = 'Input Placeholder';
-  @Input() value = '';
+  @Input() placeholder: string | undefined;
+  @Input() value: string | undefined;
   @Input() id?: string;
 
   @ViewChild('input', { static: false }) input!: ElementRef<HTMLInputElement>;
-
-  constructor() {}
-
-  ngOnInit(): void {}
 
   get text(): string {
     return this.input.nativeElement.value;
@@ -399,24 +386,24 @@ export class InputComponent implements OnInit {
 `src/app/login/login.component.html`
 
 ```html
-<app-card [title]="'Login'">
-  <app-form-layout [columns]="1">
+<app-card>
+  <app-form-layout [columns]="1" [heading]="'Login'">
     <app-form-element
-      [inputType]="'text'"
-      [label]="'Username'"
-      [placeholder]="'jane.doe@gmail.com'"
+      [inputType]="InputType.email"
+      [label]="'Email'"
+      [placeholder]="'Your email'"
       #user
     ></app-form-element>
     <app-form-element
-      [inputType]="'password'"
+      [inputType]="InputType.password"
       [label]="'Password'"
-      [placeholder]="'secure123'"
-      #pw
+      [placeholder]="'Your password'"
+      #password
     ></app-form-element>
   </app-form-layout>
   <app-button
-    [label]="'Submit'"
-    (click)="login(user.text, pw.text)"
+    [label]="'Login'"
+    (click)="login(user.text, password.text)"
   ></app-button>
 </app-card>
 ```
@@ -431,6 +418,14 @@ export class InputComponent implements OnInit {
 `src/app/login/login.component.scss`
 
 ```scss
+app-card {
+  align-items: stretch;
+}
+
+app-form-layout {
+  flex: 1;
+}
+
 app-button {
   margin-left: auto;
   margin-top: 30px;
@@ -447,60 +442,40 @@ app-button {
 `src/app/login/login.component.ts`
 
 ```ts
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
+import { FormLayoutComponent } from '../form-layout/form-layout.component';
+import { FormElementComponent } from '../form-element/form-element.component';
+import { InputType } from '../input/input.component';
+import { CardComponent } from '../card/card.component';
+import { ButtonComponent } from '../button/button.component';
 import { LoginService } from './login.service';
 
 @Component({
   selector: 'app-login',
+  standalone: true,
+  imports: [
+    FormLayoutComponent,
+    FormElementComponent,
+    CardComponent,
+    ButtonComponent,
+  ],
   templateUrl: './login.component.html',
-  styleUrls: ['./login.component.scss'],
+  styleUrl: './login.component.scss',
 })
-export class LoginComponent implements OnInit {
+export class LoginComponent {
+  InputType = InputType;
+
+  @Output() onLogin: EventEmitter<any> = new EventEmitter();
+
   constructor(private loginService: LoginService) {}
 
-  ngOnInit(): void {}
-
-  login(username: string, password: string) {
-    this.loginService
-      .login(username, password)
-      .subscribe((result) => console.log(result));
+  login(user: string, password: string) {
+    this.loginService.login(user, password).subscribe((result) => {
+      console.log(result);
+      this.onLogin.emit(result);
+    });
   }
 }
-
-```
-
-</div>
-</details>
-
-<details>
-<summary>Login Module</summary>
-<div>
-
-`src/app/login/login.module.ts`
-
-```ts
-import { CommonModule } from '@angular/common';
-import { NgModule } from '@angular/core';
-import { ButtonModule } from '../button/button.module';
-import { CardModule } from '../card/card.module';
-import { FormElementModule } from '../form-element/form-element.module';
-import { FormLayoutModule } from '../form-layout/form-layout.module';
-import { LoginComponent } from './login.component';
-import { LoginService } from './login.service';
-import { MockLoginService } from './mocks/mock-login.service';
-
-@NgModule({
-  declarations: [LoginComponent],
-  imports: [
-    CommonModule,
-    FormLayoutModule,
-    FormElementModule,
-    ButtonModule,
-    CardModule,
-  ],
-  exports: [LoginComponent],
-})
-export class LoginModule {}
 ```
 
 </div>
@@ -513,22 +488,17 @@ export class LoginModule {}
 `src/app/login/login.stories.ts`
 
 ```ts
+import { Meta, moduleMetadata } from '@storybook/angular';
 import { LoginComponent } from './login.component';
-import { moduleMetadata, Story } from '@storybook/angular';
-import { LoginModule } from './login.module';
 import { LoginService } from './login.service';
 import { MockLoginService } from './mocks/mock-login.service';
 
-const Template: Story<LoginComponent> = (args) => ({
-  props: args,
-});
-
-export default {
+const meta: Meta<LoginComponent> = {
   title: 'Components/Login',
   component: LoginComponent,
+  tags: ['autodocs'],
   decorators: [
     moduleMetadata({
-      imports: [LoginModule],
       providers: [
         {
           provide: LoginService,
@@ -539,9 +509,11 @@ export default {
   ],
 };
 
-export const DefaultLogin = Template.bind({});
+export const Default = {
+  args: {},
+};
 
-DefaultLogin.args = {};
+export default meta;
 ```
 
 </div>
