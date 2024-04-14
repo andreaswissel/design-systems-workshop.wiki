@@ -5,7 +5,7 @@ First of all, we need a new Angular project.
 - [x] On your console, please run:
 
 ```sh
-npm install -g @angular/cli@17.0.6
+npm install -g @angular/cli@17.3.4
 ng new design-systems --routing=false --style=scss --skip-git
 ```
 
