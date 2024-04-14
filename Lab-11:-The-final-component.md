@@ -442,7 +442,7 @@ app-button {
 `src/app/login/login.component.ts`
 
 ```ts
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Inject, Output, inject } from '@angular/core';
 import { FormLayoutComponent } from '../form-layout/form-layout.component';
 import { FormElementComponent } from '../form-element/form-element.component';
 import { InputType } from '../input/input.component';
@@ -464,10 +464,11 @@ import { LoginService } from './login.service';
 })
 export class LoginComponent {
   InputType = InputType;
+  loginService = inject(LoginService);
 
   @Output() onLogin: EventEmitter<any> = new EventEmitter();
 
-  constructor(private loginService: LoginService) {}
+  constructor() {}
 
   login(user: string, password: string) {
     this.loginService.login(user, password).subscribe((result) => {
