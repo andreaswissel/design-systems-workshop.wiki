@@ -373,10 +373,10 @@ button {
   &.secondary {
     background: $gray-100;
     border: 1px solid $gray-200;
-    color: $text-color;
+    color: $text-default;
 
     app-icon {
-      --color: $text-color;
+      --color: $text-default;
     }
   }
 
