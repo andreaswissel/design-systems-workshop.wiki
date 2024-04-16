@@ -48,7 +48,7 @@ describe('My First Test', () => {
     cy.visit('/')
     cy.contains('Welcome')
 -    cy.contains('app is running!')
-+    cy.contains('design-systems app is running!')
++    cy.contains('Hello, design-systems')
   })
 })
 ```
