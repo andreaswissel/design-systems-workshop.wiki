@@ -52,7 +52,7 @@ Another way of documenting things in Storybook is the [MDX format](https://story
 Storybook provides us with a few building blocks for MDX called [Doc Blocks](https://storybook.js.org/docs/angular/writing-docs/doc-blocks).
 With the Doc Blocks, we can render stories, components and even fully auto-generated tables containig inputs and outputs. We'll start things slowly with an easy example, though.
 
-- [x] Create `src/docs/` folder and add MDX file in `src/docs/button.mdx` with the contents listed below:
+- [x] Create `src/app/button/` folder and add MDX file in `src/app/button/button.mdx` with the contents listed below:
 
 ```diff
 import { Meta } from "@storybook/blocks";
@@ -120,6 +120,10 @@ This is how I did it:
 - [x] You should see the inline documentation on the ButtonComponent
 - [x] You should see the MDX Format Story
 - [x] The MDX format story should contain a canvas with the ButtonComponent
+
+## Bonus level
+
+- [x] create a `src/docs` folder and put some documentation in there that either combines multiple component(s/states) or add any other document!
 
 <details>
 <summary>MDX file</summary>
@@ -231,7 +235,7 @@ export class ButtonComponent {
 </details>
 
 <details>
-<summary>MDX file</summary>
+<summary>bonus level: MDX file</summary>
 <div>
 
 `src/docs/adr-001.mdx`
