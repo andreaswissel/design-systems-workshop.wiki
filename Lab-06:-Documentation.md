@@ -243,7 +243,7 @@ export class ButtonComponent {
 ```md
 import { Meta, Story, Canvas, ArgsTable } from "@storybook/blocks";
 
-<Meta of={AutocompleteStories} name="ADR" />
+<Meta name="ADR" />
 
 # Configuration for the Jekyll template "Just the Docs"
 
