@@ -132,7 +132,7 @@ This is how I did it:
 `src/app/button/button.mdx`
 
 ```md
-import { Meta, Story, Canvas, ArgsTable } from "@storybook/blocks";
+import { Meta, Story, Canvas, Controls } from "@storybook/blocks";
 import * as ButtonStories from "./button.stories";
 
 # Button Component
@@ -153,7 +153,7 @@ import * as ButtonStories from "./button.stories";
 
 You can implement the Button component by importing the `ButtonComponent` into your NgModule / Standalone Component.
 
-```ts
+```
 import { ButtonComponent } from "@library/button";
 ```
 
@@ -167,7 +167,7 @@ e.g. try using `Create new item` or `Update item`.
 
 ## Component API
 
-<ArgsTable />
+<Controls />
 ```
 
 </div>
