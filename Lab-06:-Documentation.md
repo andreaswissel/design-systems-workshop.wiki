@@ -154,8 +154,10 @@ import * as ButtonStories from "./button.stories";
 You can implement the Button component by importing the `ButtonComponent` into your NgModule / Standalone Component.
 
 ```
+```
 import { ButtonComponent } from "@library/button";
 ```
+``` 
 
 The button has to one required attribute: `label`. The `label` specifies the button label text as a string.
 You can also optionally configure a type of button by specifying a `type` attribute on the button.
