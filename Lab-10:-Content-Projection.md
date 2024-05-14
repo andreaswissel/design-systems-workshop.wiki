@@ -118,8 +118,6 @@ export class FormLayoutComponent{
 
   constructor() {}
 
-  ngOnInit(): void {}
-
 +  get templateColumnsString() {
 +    return `repeat(${this.columns}, 1fr)`;
 +  }
